@@ -24,16 +24,34 @@
 				"sections": [
 					{
 						"name": "Ann",
-						"clear_as_group": false,
 						"access_rules": [
 							"apple"
 						],
 						"item_count": 1
 					},
 					{
-						"name": "City",
-						"clear_as_group": false,
-						"item_count": 6
+						"name": "Apple vendor",
+						"item_count": 1
+					},
+					{
+						"name": "Hidden house",
+						"item_count": 1
+					},
+					{
+						"name": "Secret shrine barrel",
+						"item_count": 1
+					},
+					{
+						"name": "Side alley",
+						"item_count": 1
+					},
+					{
+						"name": "Shop 1",
+						"item_count": 1
+					},
+					{
+						"name": "Shop 2",
+						"item_count": 1
 					}
 				],
 				"map_locations": [
@@ -89,12 +107,12 @@
 				"name": "Natives' Village",
 				"sections": [
 					{
-						"name": "City",
+						"name": "Statue house pot",
 						"clear_as_group": false,
 						"item_count": 1
 					},
 					{
-						"name": "Statue",
+						"name": "Freed statue",
 						"clear_as_group": false,
 						"access_rules": [
 							"gorgon_flower"
@@ -146,12 +164,15 @@
 		],
 		"sections": [
 			{
-				"name": "Entrance",
-				"clear_as_group": false,
-				"item_count": 2
+				"name": "Long walk chest",
+				"item_count": 1
 			},
 			{
-				"name": "Mushrooms",
+				"name": "Small mushroom chest",
+				"item_count": 1
+			},
+			{
+				"name": "Mushrooms chest",
 				"clear_as_group": false,
 				"access_rules": [
 					"mushroom_drop:1"
@@ -159,7 +180,7 @@
 				"item_count": 1
 			},
 			{
-				"name": "Slide",
+				"name": "Spider room chest",
 				"clear_as_group": false,
 				"access_rules": [
 					"mushroom_drop:2"
@@ -167,7 +188,7 @@
 				"item_count": 1
 			},
 			{
-				"name": "Summit",
+				"name": "Teapot chest",
 				"clear_as_group": false,
 				"access_rules": [
 					"mushroom_drop:3"
@@ -245,7 +266,7 @@
 		"chest_opened_img": "images/icons/chest_opened.png",
 		"sections": [
 			{
-				"name": "Entrance",
+				"name": "Entrance chest",
 				"clear_as_group": false,
 				"access_rules": [
 					"@logic_dungeons/ankor - out",
@@ -255,7 +276,7 @@
 				"item_count": 1
 			},
 			{
-				"name": "Entrance - Sides",
+				"name": "Entrance side chest",
 				"clear_as_group": false,
 				"access_rules": [
 					"@logic_dungeons/ankor - out, @logic_dungeons/ankor garden",
@@ -265,7 +286,7 @@
 				"item_count": 1
 			},
 			{
-				"name": "Garden - Left room",
+				"name": "Post Earthquaker chest",
 				"clear_as_group": false,
 				"access_rules": [
 					"@logic_dungeons/ankor - out, @logic_dungeons/ankor garden, @logic_dungeons/ankor main hall",
@@ -285,14 +306,31 @@
 				"item_count": 1
 			},
 			{
-				"name": "Main Hall",
-				"clear_as_group": false,
+				"name": "Dropdown chest",
 				"access_rules": [
 					"@logic_dungeons/ankor - out, @logic_dungeons/ankor garden, @logic_dungeons/ankor main hall, [black_glasses]",
 					"ankorWat_gardenEntrance_start, @logic_dungeons/ankor main hall, psycho_slide, [black_glasses]",
 					"ankorWat_mainHall_start, psycho_slide, [black_glasses]"
 				],
-				"item_count": 3
+				"item_count": 1
+			},
+			{
+				"name": "Frenzies chest",
+				"access_rules": [
+					"@logic_dungeons/ankor - out, @logic_dungeons/ankor garden, @logic_dungeons/ankor main hall, [black_glasses]",
+					"ankorWat_gardenEntrance_start, @logic_dungeons/ankor main hall, psycho_slide, [black_glasses]",
+					"ankorWat_mainHall_start, psycho_slide, [black_glasses]"
+				],
+				"item_count": 1
+			},
+			{
+				"name": "Spirit",
+				"access_rules": [
+					"@logic_dungeons/ankor - out, @logic_dungeons/ankor garden, @logic_dungeons/ankor main hall, [black_glasses]",
+					"ankorWat_gardenEntrance_start, @logic_dungeons/ankor main hall, psycho_slide, [black_glasses]",
+					"ankorWat_mainHall_start, psycho_slide, [black_glasses]"
+				],
+				"item_count": 1
 			}
 		],
 		"map_locations": [

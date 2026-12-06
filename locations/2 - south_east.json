@@ -20,7 +20,7 @@
 				"name": "Diamond Coast - Items",
 				"sections": [
 					{
-						"name": "City",
+						"name": "Outside pot",
 						"clear_as_group": false,
 						"item_count": 1
 					}
@@ -60,9 +60,24 @@
 				"name": "Freejia - Items",
 				"sections": [
 					{
-						"name": "City",
-						"clear_as_group": false,
-						"item_count": 5
+						"name": "Southeast cloaked man",
+						"item_count": 1
+					},
+					{
+						"name": "Hotel room pot",
+						"item_count": 1
+					},
+					{
+						"name": "Trash can 1",
+						"item_count": 1
+					},
+					{
+						"name": "Trash can 2",
+						"item_count": 1
+					},
+					{
+						"name": "North cloaked man",
+						"item_count": 1
 					}
 				],
 				"map_locations": [
@@ -113,7 +128,7 @@
 		],
 		"sections": [
 			{
-				"name": "Entrance",
+				"name": "Entrance chest",
 				"clear_as_group": false,
 				"item_count": 1
 			},
@@ -135,12 +150,18 @@
 				"item_count": 1
 			},
 			{
-				"name": "Bottom",
-				"clear_as_group": false,
+				"name": "Morgue",
 				"access_rules": [
 					"elevator_key"
 				],
-				"item_count": 2
+				"item_count": 1
+			},
+			{
+				"name": "Bottom Miner",
+				"access_rules": [
+					"elevator_key"
+				],
+				"item_count": 1
 			},
 			{
 				"name": "Samlet",
@@ -230,21 +251,35 @@
 		],
 		"sections": [
 			{
-				"name": "East",
-				"clear_as_group": false,
-				"item_count": 3
+				"name": "East - Entrance chest",
+				"item_count": 1
 			},
 			{
-				"name": "West",
-				"clear_as_group": false,
+				"name": "East - Armor chest",
+				"item_count": 1
+			},
+			{
+				"name": "East - Cyber chest",
+				"item_count": 1
+			},
+			{
+				"name": "West - Top chest",
 				"access_rules": [
 					"dark_friar",
 					"aura_barrier"
 				],
-				"item_count": 2
+				"item_count": 1
 			},
 			{
-				"name": "South East",
+				"name": "West - Armor chest",
+				"access_rules": [
+					"dark_friar",
+					"aura_barrier"
+				],
+				"item_count": 1
+			},
+			{
+				"name": "South East chest",
 				"clear_as_group": false,
 				"access_rules": [
 					"dark_friar"
@@ -252,7 +287,7 @@
 				"item_count": 1
 			},
 			{
-				"name": "South West - Top",
+				"name": "South West - Top chest",
 				"clear_as_group": false,
 				"access_rules": [
 					"[$oneWillAbility]"
@@ -260,7 +295,7 @@
 				"item_count": 1
 			},
 			{
-				"name": "South West - Below",
+				"name": "South West - Below chest",
 				"clear_as_group": false,
 				"item_count": 1
 			},

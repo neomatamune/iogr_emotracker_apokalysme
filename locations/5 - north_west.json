@@ -12,9 +12,17 @@
 		],
 		"sections": [
 			{
-				"name": "City",
-				"clear_as_group": false,
-				"item_count": 4
+				"name": "Letter guy",
+				"clear_as_group": true,
+				"item_count": 2
+			},
+			{
+				"name": "Snake game",
+				"item_count": 1
+			},
+			{
+				"name": "Herb red jewel",
+				"item_count": 1
 			}
 		],
 		"map_locations": [
@@ -73,7 +81,7 @@
 		"chest_opened_img": "images/icons/chest_opened.png",
 		"sections": [
 			{
-				"name": "Top Dark Space",
+				"name": "Gaia",
 				"clear_as_group": false,
 				"access_rules": [
 					"@logic_dungeons/pyramid - out",
@@ -83,7 +91,6 @@
 			},
 			{
 				"name": "Entrance",
-				"clear_as_group": false,
 				"access_rules": [
 					"@logic_dungeons/pyramid - out, aura",
 					"pyramid_entranceDown_start, aura"
@@ -91,26 +98,15 @@
 				"item_count": 1
 			},
 			{
-				"name": "Room 1",
-				"clear_as_group": false,
-				"access_rules": [
-					"@logic_dungeons/pyramid - out, aura, spin_dash",
-					"pyramid_entranceDown_start, spin_dash"
-				],
-				"item_count": 1
-			},
-			{
-				"name": "Room 2",
-				"clear_as_group": false,
+				"name": "Room 2 chest",
 				"access_rules": [
 					"@logic_dungeons/pyramid - out, aura",
 					"pyramid_entranceDown_start"
 				],
-				"item_count": 2
+				"item_count": 1
 			},
 			{
-				"name": "Room 3 - Entrance",
-				"clear_as_group": false,
+				"name": "Room 3 chest",
 				"access_rules": [
 					"@logic_dungeons/pyramid - out, aura, spin_dash",
 					"pyramid_entranceDown_start, spin_dash"
@@ -118,35 +114,15 @@
 				"item_count": 1
 			},
 			{
-				"name": "Room 3",
-				"clear_as_group": false,
-				"access_rules": [
-					"@logic_dungeons/pyramid - out, aura, @logic_dungeons/pyramid - room 3",
-					"pyramid_entranceDown_start, @logic_dungeons/pyramid - room 3"
-				],
-				"item_count": 1
-			},
-			{
-				"name": "Room 4",
-				"clear_as_group": false,
+				"name": "Room 4 chest",
 				"access_rules": [
 					"@logic_dungeons/pyramid - out, aura, spin_dash",
 					"pyramid_entranceDown_start, aura, spin_dash"
 				],
-				"item_count": 2
+				"item_count": 1
 			},
 			{
-				"name": "Room 5",
-				"clear_as_group": false,
-				"access_rules": [
-					"@logic_dungeons/pyramid - out, aura",
-					"pyramid_entranceDown_start, aura"
-				],
-				"item_count": 2
-			},
-			{
-				"name": "Room 6",
-				"clear_as_group": false,
+				"name": "Room 5 chest",
 				"access_rules": [
 					"@logic_dungeons/pyramid - out, aura",
 					"pyramid_entranceDown_start, aura"
@@ -168,7 +144,74 @@
 				"x": 110,
 				"y": 165
 			}
+		]
+	},{
+		"name": "Pyramid - Hieroglyphs",
+		"chest_opened_img": "images/objectives/H0.png",
+		"sections": [
+			{
+				"name": "Hieroglyph 1",
+				"chest_unopened_img": "images/objectives/H1.png",
+				"access_rules": [
+					"@logic_dungeons/pyramid - out, aura, spin_dash",
+					"pyramid_entranceDown_start, spin_dash"
+				],
+				"item_count": 1
+			},
+			{
+				"name": "Hieroglyph 2",
+				"chest_unopened_img": "images/objectives/H2.png",
+				"access_rules": [
+					"@logic_dungeons/pyramid - out, aura",
+					"pyramid_entranceDown_start"
+				],
+				"item_count": 1
+			},
+			{
+				"name": "Hieroglyph 3",
+				"chest_unopened_img": "images/objectives/H3.png",
+				"access_rules": [
+					"@logic_dungeons/pyramid - out, aura, @logic_dungeons/pyramid - room 3",
+					"pyramid_entranceDown_start, @logic_dungeons/pyramid - room 3"
+				],
+				"item_count": 1
+			},
+			{
+				"name": "Hieroglyph 4",
+				"chest_unopened_img": "images/objectives/H4.png",
+				"access_rules": [
+					"@logic_dungeons/pyramid - out, aura, spin_dash",
+					"pyramid_entranceDown_start, aura, spin_dash"
+				],
+				"item_count": 1
+			},
+			{
+				"name": "Hieroglyph 5",
+				"chest_unopened_img": "images/objectives/H5.png",
+				"access_rules": [
+					"@logic_dungeons/pyramid - out, aura",
+					"pyramid_entranceDown_start, aura"
+				],
+				"item_count": 1
+			},
+			{
+				"name": "Hieroglyph 6",
+				"chest_unopened_img": "images/objectives/H6.png",
+				"clear_as_group": false,
+				"access_rules": [
+					"@logic_dungeons/pyramid - out, aura",
+					"pyramid_entranceDown_start, aura"
+				],
+				"item_count": 1
+			}
 		],
+		"map_locations": [
+			{
+				"map": "world",
+				"x": 110,
+				"y": 125
+			}
+		]
 	},
 	{
 		"name": "Pyramid - Dark Spaces",

@@ -13,9 +13,20 @@
 		],
 		"sections": [
 			{
-				"name": "City",
-				"clear_as_group": false,
-				"item_count": 4
+				"name": "School Red Jewel",
+				"item_count": 1
+			},
+			{
+				"name": "Fisherman Red Jewel",
+				"item_count": 1
+			},
+			{
+				"name": "Lance House Red Jewel",
+				"item_count": 1
+			},
+			{
+				"name": "Lola's Melody",
+				"item_count": 1
 			}
 		],
 		"map_locations": [
@@ -78,9 +89,12 @@
 		],
 		"sections": [
 			{
-				"name": "Castle",
-				"clear_as_group": false,
-				"item_count": 2
+				"name": "Hidden Soldier",
+				"item_count": 1
+			},
+			{
+				"name": "Open Barrel",
+				"item_count": 1
 			}
 		],
 		"map_locations": [
@@ -125,7 +139,7 @@
 		"chest_opened_img": "images/icons/chest_opened.png",
 		"sections": [
 			{
-				"name": "Prison",
+				"name": "Hamlet",
 				"clear_as_group": false,
 				"access_rules": [
 					"@logic_dungeons/edwards prison - out",
@@ -134,22 +148,36 @@
 				"item_count": 1
 			},
 			{
-				"name": "Tunnel",
-				"clear_as_group": false,
+				"name": "Spike chest",
 				"access_rules": [
 					"@logic_dungeons/edwards prison - out, prison_key",
 					"@logic_dungeons/edwards prison - in, prison_key"
 				],
-				"item_count": 2
+				"item_count": 1
 			},
 			{
-				"name": "Sewer",
-				"clear_as_group": false,
+				"name": "Drop-down door chest",
+				"access_rules": [
+					"@logic_dungeons/edwards prison - out, prison_key",
+					"@logic_dungeons/edwards prison - in, prison_key"
+				],
+				"item_count": 1
+			},
+			{
+				"name": "Skeleton Chest",
 				"access_rules": [
 					"@logic_dungeons/edwards prison - out, prison_key, @logic_switches/lily",
 					"@logic_dungeons/edwards prison - in"
 				],
-				"item_count": 2
+				"item_count": 1
+			},
+			{
+				"name": "Barrel Room",
+				"access_rules": [
+					"@logic_dungeons/edwards prison - out, prison_key, @logic_switches/lily",
+					"@logic_dungeons/edwards prison - in"
+				],
+				"item_count": 1
 			}
 		],
 		"map_locations": [
@@ -381,13 +409,28 @@
 				"item_count": 1
 			},
 			{
-				"name": "Cliffs",
-				"clear_as_group": false,
+				"name": "Singing Statue",
 				"access_rules": [
 					"@logic_dungeons/inca ruins - out, diamond_block, $oneWillAbility",
 					"@logic_dungeons/inca ruins - in"
 				],
-				"item_count": 3
+				"item_count": 1
+			},
+			{
+				"name": "River chest",
+				"access_rules": [
+					"@logic_dungeons/inca ruins - out, diamond_block, $oneWillAbility",
+					"@logic_dungeons/inca ruins - in"
+				],
+				"item_count": 1
+			},
+			{
+				"name": "Scuttlebugs chest",
+				"access_rules": [
+					"@logic_dungeons/inca ruins - out, diamond_block, $oneWillAbility",
+					"@logic_dungeons/inca ruins - in"
+				],
+				"item_count": 1
 			},
 			{
 				"name": "Statues chest",

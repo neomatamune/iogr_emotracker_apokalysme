@@ -36,9 +36,16 @@
 		],
 		"sections": [
 			{
-				"name": "Palace",
-				"clear_as_group": false,
-				"item_count": 3
+				"name": "Top screen chest",
+				"item_count": 1
+			},
+			{
+				"name": "Bottom screen chest",
+				"item_count": 1
+			},
+			{
+				"name": "Kara room chest",
+				"item_count": 1
 			},
 			{
 				"name": "Coffin",
@@ -115,12 +122,19 @@
 		],
 		"sections": [
 			{
-				"name": "Higher Level",
-				"clear_as_group": false,
-				"item_count": 3
+				"name": "First empty chest",
+				"item_count": 1
 			},
 			{
-				"name": "Middle Level",
+				"name": "Second empty chest",
+				"item_count": 1
+			},
+			{
+				"name": "Statue of Hope 1",
+				"item_count": 1
+			},
+			{
+				"name": "Statue of Hope 2",
 				"clear_as_group": false,
 				"access_rules": [
 					"hope_statue:1, psycho_slide"
@@ -128,12 +142,25 @@
 				"item_count": 1
 			},
 			{
-				"name": "Lower Level",
-				"clear_as_group": false,
+				"name": "Entrance chest",
 				"access_rules": [
 					"hope_statue:2"
 				],
-				"item_count": 3
+				"item_count": 1
+			},
+			{
+				"name": "Cyclops chest",
+				"access_rules": [
+					"hope_statue:2"
+				],
+				"item_count": 1
+			},
+			{
+				"name": "Slipper chest",
+				"access_rules": [
+					"hope_statue:2"
+				],
+				"item_count": 1
 			},
 			{
 				"name": "Vampires",
@@ -201,7 +228,7 @@
 			{
 				"name": "Angel Village - Items",
 				"sections": [{
-					"name": "City",
+					"name": "Fountain",
 					"clear_as_group": false,
 					"item_count": 1
 				}],
@@ -232,11 +259,24 @@
 			// Watermia
 			{
 				"name": "Watermia - Items",
-				"sections": [{
-					"name": "City",
-					"clear_as_group": false,
-					"item_count": 4
-				}],
+				"sections": [
+					{
+					"name": "Nenuphar man",
+					"item_count": 1
+					},
+					{
+					"name": "Desert pot",
+					"item_count": 1
+					},
+					{
+					"name": "South west pot",
+					"item_count": 1
+					},
+					{
+					"name": "Lance",
+					"item_count": 1
+					}
+				],
 				"map_locations": [{
 					"map": "world",
 					"x": 720,
@@ -291,11 +331,28 @@
 			"greatWall_spinDash_start, spin_dash, psycho_slide",
 			"@logic_regions/north east, psycho_slide"
 		],
-		"sections": [{
-			"name": "Dark Cave",
-			"clear_as_group": false,
-			"item_count": 5
-		}],
+		"sections": [
+			{
+			"name": "Draco Slider chest",
+			"item_count": 1
+			},
+			{
+			"name": "Ishtar's room pot",
+			"item_count": 1
+			},
+			{
+			"name": "Ishtar's puzzle chest 1",
+			"item_count": 1
+			},
+			{
+			"name": "Ishtar's puzzle chest 2",
+			"item_count": 1
+			},
+			{
+			"name": "Ishtar's reward",
+			"item_count": 1
+			}
+		],
 		"map_locations": [{
 			"map": "world",
 			"x": 940,
@@ -346,8 +403,7 @@
 		"chest_opened_img": "images/icons/chest_opened.png",
 		"sections": [
 			{
-				"name": "Entrance",
-				"clear_as_group": false,
+				"name": "Entrance pearl",
 				"access_rules": [
 					"@logic_dungeons/great wall - out",
 					"greatWall_thirdSection_start, spin_dash",
@@ -356,18 +412,25 @@
 				"item_count": 1
 			},
 			{
-				"name": "Fall Down",
-				"clear_as_group": false,
+				"name": "Fall Down chest",
 				"access_rules": [
 					"@logic_dungeons/great wall - out",
 					"greatWall_thirdSection_start, spin_dash",
 					"greatWall_spinDash_start, spin_dash"
 				],
-				"item_count": 2
+				"item_count": 1
 			},
 			{
-				"name": "Slide",
-				"clear_as_group": false,
+				"name": "Fall Down pearl",
+				"access_rules": [
+					"@logic_dungeons/great wall - out",
+					"greatWall_thirdSection_start, spin_dash",
+					"greatWall_spinDash_start, spin_dash"
+				],
+				"item_count": 1
+			},
+			{
+				"name": "Ramp chest",
 				"access_rules": [
 					"@logic_dungeons/great wall - out",
 					"greatWall_thirdSection_start, spin_dash",

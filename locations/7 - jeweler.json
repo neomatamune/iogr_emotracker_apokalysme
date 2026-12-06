@@ -58,7 +58,7 @@
         "map_locations": [
             {
                 "map": "world",
-                "x": 475,
+                "x": 490,
                 "y": 50
             }
         ]
@@ -87,7 +87,7 @@
         "map_locations": [
             {
                 "map": "world",
-                "x": 510,
+                "x": 530,
                 "y": 50
             }
         ]

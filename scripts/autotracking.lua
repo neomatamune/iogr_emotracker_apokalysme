@@ -1189,6 +1189,117 @@ function watchKaraFromRoomSegment(segment)
     end
 end
 
+function updateTrackerLocationOpenedChests(segment, map, location, address, flag)
+
+	local map_data = Tracker:FindObjectForCode(map)
+
+    if map_data then
+        local sections = map_data.Sections
+        for i = 1,sections.Count do
+            if sections[i-1].Name == location then
+                local value = ReadU8(segment, address)
+                local flagTest = value & flag
+                print(map, location, address, flag, flagTest)
+
+                local count = 1
+                if flagTest ~= 0 then
+                    count = 0
+                end
+                sections[i-1].AvailableChestCount = count
+            end
+        end
+    end
+end
+
+function testEnemiesDrops(segment, map, location, address, flag)
+
+	local value = ReadU8(segment, address)
+    local flagTest = value & flag
+    print(map, location, address, flag, flagTest)
+end
+
+--[[
+	   Watch : watchSwitchesFromSecondBankSegment()
+ Description : Watch for in-memory switches to update extended data
+   Arguments : segment
+--]]
+function watchSwitchesFromSecondBankSegment(segment)
+    if not isInGame() then
+        return false
+    end
+
+    InvalidateReadCaches()
+
+    --[[
+        Test autotracking locations
+    --]]
+
+    updateTrackerLocationOpenedChests(segment, "@South Cape - Dark Spaces", "Church roof", 0x7e0b34 , 0x01)
+end
+--[[
+	   Watch : watchChestSwitchesFromMemorySegment()
+ Description : Watch for in-memory switches to update extended data
+   Arguments : segment
+--]]
+function watchChestSwitchesFromMemorySegment(segment)
+    if not isInGame() then
+        return false
+    end
+
+    InvalidateReadCaches()
+
+    --[[
+        Test autotracking locations
+    --]]
+
+    updateTrackerLocationOpenedChests(segment, "@South Cape - Items", "School Red Jewel", 0x7e0a50 , 0x02)
+    updateTrackerLocationOpenedChests(segment, "@South Cape - Items", "Lance House Red Jewel", 0x7e0a50 , 0x01)
+    updateTrackerLocationOpenedChests(segment, "@Incan Ruins - Items", "Entrance", 0x7e0a40 , 0x10)
+    
+    testEnemiesDrops(segment, "@Underground Tunnel - Enemies", "Worm for East Skeleton Cage", 0x7e0a45, 0x80)
+    testEnemiesDrops(segment, "@Underground Tunnel - Enemies", "Worm for East Door", 0x7e0a46, 0x01)
+    testEnemiesDrops(segment, "@Underground Tunnel - Enemies", "Worm for South Door", 0x7e0a46, 0x02)
+    testEnemiesDrops(segment, "@Underground Tunnel - Enemies", "Bat for West Door", 0x7e0a46, 0x04)
+    testEnemiesDrops(segment, "@Underground Tunnel - Enemies", "Worm for Appearing Dark Space", 0x7e0a46, 0x08)
+    testEnemiesDrops(segment, "@Underground Tunnel - Enemies", "Red Skeleton 1", 0x7e0a46, 0x10)
+    testEnemiesDrops(segment, "@Underground Tunnel - Enemies", "Red Skeleton 2", 0x7e0a46, 0x20)
+    testEnemiesDrops(segment, "@Incan Ruins - Enemies", "4-Way for West Ladder", 0x7e0a46, 0x40)
+    testEnemiesDrops(segment, "@Incan Ruins - Enemies", "4-Way for SE Ladder", 0x7e0a46, 0x80)
+    testEnemiesDrops(segment, "@Incan Ruins - Enemies", "4-Way for NE Ladder", 0x7e0a47, 0x01)
+    testEnemiesDrops(segment, "@Incan Ruins - Enemies", "Whirligig for N/S Ramp", 0x7e0a47, 0x02)
+    testEnemiesDrops(segment, "@Incan Ruins - Enemies", "Whirligig for E/W Ramp", 0x7e0a47, 0x04)
+    testEnemiesDrops(segment, "@Incan Ruins - Enemies", "4-Way West of Diamond Block Room", 0x7e0a47, 0x08)
+    testEnemiesDrops(segment, "@Incan Ruins - Enemies", "4-Way Before Singing Statue", 0x7e0a47, 0x10)
+    testEnemiesDrops(segment, "@Diamond Mine - Enemies", "Lizard for Tunnel Middle Fence", 0x7e0a47, 0x20)
+    testEnemiesDrops(segment, "@Diamond Mine - Enemies", "Eye for Tunnel South Fence", 0x7e0a47, 0x40)
+    testEnemiesDrops(segment, "@Diamond Mine - Enemies", "Eye for Tunnel North Fence", 0x7e0a47, 0x80)
+    testEnemiesDrops(segment, "@Diamond Mine - Enemies", "Worm for Big Room Cage", 0x7e0a48, 0x01)
+    testEnemiesDrops(segment, "@Diamond Mine - Enemies", "Worm for Appearing Dark Space", 0x7e0a48, 0x02)
+    testEnemiesDrops(segment, "@Diamond Mine - Enemies", "Worm for Friar Ramp Fence", 0x7e0a48, 0x04)
+    testEnemiesDrops(segment, "@Sky Garden - Enemies", "(SE) Top Robot for Center Barrier", 0x7e0a48, 0x08)
+    testEnemiesDrops(segment, "@Sky Garden - Enemies", "(SE) Bottom Robot for Chest", 0x7e0a48, 0x10)
+    testEnemiesDrops(segment, "@Sky Garden - Enemies", "(SW) Top Robot for Peg Gate", 0x7e0a48, 0x20)
+    testEnemiesDrops(segment, "@Sky Garden - Enemies", "(SW) Top Robot for Robot Ramp", 0x7e0a48, 0x40)
+    testEnemiesDrops(segment, "@Sky Garden - Enemies", "(SW) Top Worm for West Gate", 0x7e0a48, 0x80)
+    testEnemiesDrops(segment, "@Sky Garden - Enemies", "(SW) Bot Robot for Fire Cages", 0x7e0a52, 0x01)
+    testEnemiesDrops(segment, "@Mu - Enemies", "Entrance Golem for Gate", 0x7e0a52, 0x02)
+    testEnemiesDrops(segment, "@Mu - Enemies", "NE Droplet for Rock 1", 0x7e0a52, 0x04)
+    testEnemiesDrops(segment, "@Mu - Enemies", "NE Droplet for Rock 2", 0x7e0a52, 0x08)
+    testEnemiesDrops(segment, "@Mu - Enemies", "West Slime for Slime Cages", 0x7e0a52, 0x10)
+    testEnemiesDrops(segment, "@Mu - Enemies", "SE Golem for East-facing Head", 0x7e0a52, 0x20)
+    testEnemiesDrops(segment, "@Mu - Enemies", "SE Golem for South-facing Head", 0x7e0a52, 0x40)
+    testEnemiesDrops(segment, "@Great Wall - Enemies", "Archer for Friar Gate", 0x7e0a52, 0x80)
+    -- testEnemiesDrops(segment, "@Great Wall - Enemies", "Fanger (not randomized)", 0x7e0a53, 0x01)
+    testEnemiesDrops(segment, "@Mt. Temple - Enemies", "Skull for Drops Chest 1 Shortcut", 0x7e0a53, 0x02)
+    testEnemiesDrops(segment, "@Ankor Wat - Enemies", "Scarab for Outer South Stair", 0x7e0a53, 0x04)
+    testEnemiesDrops(segment, "@Ankor Wat - Enemies", "Scarab for Outer East Slider Hole", 0x7e0a53, 0x08)
+    --testEnemiesDrops(segment, "@Ankor Wat - Enemies", "Pit Exit (not randomized)", 0x7e0a53, 0x10)
+    testEnemiesDrops(segment, "@Ankor Wat - Enemies", "Skull for Inner East DS Hall", 0x7e0a53, 0x20)
+    testEnemiesDrops(segment, "@Pyramid - Enemies", "Entrance Orbs for DS Gate", 0x7e0a53, 0x40)
+    testEnemiesDrops(segment, "@Jeweler's Mansion - Enemies", "Enemy for East Gate", 0x7e0a53, 0x80)
+    testEnemiesDrops(segment, "@Jeweler's Mansion - Enemies", "Enemy for West Gate", 0x7e0a54, 0x01)
+end
+
 --[[
 	   Watch : watchSwitchesFromMemorySegment()
  Description : Watch for in-memory switches to update items, objectives or hieroglyphs states
@@ -1200,6 +1311,13 @@ function watchSwitchesFromMemorySegment(segment)
     end
 
     InvalidateReadCaches()
+
+    --[[
+        Test autotracking locations
+    --]]
+
+    updateTrackerLocationOpenedChests(segment, "@South Cape - Items", "Lola's Melody", 0x7e0a06 , 0x20)
+    updateTrackerLocationOpenedChests(segment, "@South Cape - Items", "Fisherman Red Jewel", 0x7e0a1a , 0x80)
 
     if AUTOTRACKER_ENABLE_ITEM_TRACKING then
 		-- Switches list for items used
@@ -1379,6 +1497,8 @@ ScriptHost:AddMemoryWatch("IoG Mystic Statue Data", 0x7e0a1f, 0x01, watchMysticS
 ScriptHost:AddMemoryWatch("IoG Kara's Paint Data", 0x7e0644, 0x01, watchKaraFromRoomSegment, 5000)
 ---- Switches watchers --------------------------------
 ScriptHost:AddMemoryWatch("IoG Switches Data", 0x7e0a02, 0x2b, watchSwitchesFromMemorySegment)
+ScriptHost:AddMemoryWatch("IoG Switches Data", 0x7e0a40, 0x15, watchChestSwitchesFromMemorySegment)
+ScriptHost:AddMemoryWatch("IoG Switches Data", 0x7e0b34, 0x10, watchSwitchesFromSecondBankSegment)
 ---- Hieroglyphs watchers -----------------------------
 -- Frequency : 2s
 ScriptHost:AddMemoryWatch("IoG Hieroglyphs Data", 0x7e0b28, 0x20, watchHieroglyphsFromMemorySegment, 2000)
