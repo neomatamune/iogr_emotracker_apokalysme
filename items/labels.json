@@ -1,10 +1,10 @@
 [
-  // EP Label
+  // UT Label
   {
-    "name": "Edward's Prison",
+    "name": "Underground Tunnel",
     "type": "static",
-    "img": "images/labels/EP.png",
-    "codes": "ep_label"
+    "img": "images/labels/UT.png",
+    "codes": "ut_label"
   },
   // IR Label
   {
@@ -62,12 +62,12 @@
     "img": "images/labels/MT.png",
     "codes": "mt_label"
   },
-  // AV Label
+  // AW Label
   {
-    "name": "Ankor Vat",
+    "name": "Ankor Wat",
     "type": "static",
-    "img": "images/labels/AV.png",
-    "codes": "av_label"
+    "img": "images/labels/AW.png",
+    "codes": "aw_label"
   },
   // PY Label
   {
