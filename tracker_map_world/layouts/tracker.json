@@ -126,11 +126,11 @@
 				"ir_label",
 				"orb_IR_Diamond_Block_Stairs",
 				"orb_IR_Entrance_Ladder",
-				"orb_IR_West_Ladder",
-				"orb_IR_Final_Ladder",
 				"orb_IR_East-West_Freedan_Ramp",
+				"orb_IR_West_Ladder",
 				"orb_IR_Singing_Statue_Stairs",
 				"orb_IR_Water_Room_Ramp",
+				"orb_IR_Final_Ladder",
 				""
 			],
 			[
@@ -146,12 +146,12 @@
 			],
 			[
 				"sg_label",
-				"orb_SG_SE_Topside_Friar_Barrier",
-				"orb_SG_SE_Darkside_Chest_Barrier",
 				"orb_SG_SW_Topside_Cyber_Barrier",
 				"orb_SG_SW_Topside_Cyber_Ledge",
 				"orb_SG_SW_Topside_Worm_Barrier",
 				"orb_SG_SW_Darkside_Fire_Cages",
+				"orb_SG_SE_Topside_Friar_Barrier",
+				"orb_SG_SE_Darkside_Chest_Barrier",
 				"",
 				""
 			],
