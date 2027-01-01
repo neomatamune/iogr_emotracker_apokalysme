@@ -18,6 +18,9 @@ if string.find(Tracker.ActiveVariantUID, "compact") then
 elseif string.find(Tracker.ActiveVariantUID, "map") then
 		-- Dark Spaces
 		Tracker:AddItems("items/dark_spaces.json")
+		-- Orb rando: barrier orbs
+		Tracker:AddItems("items/orbs.json")
+		Tracker:AddItems("items/labels.json")
 		-- World maps
 		Tracker:AddMaps("maps/maps.json")
 		-- Areas maps
@@ -38,6 +41,8 @@ elseif string.find(Tracker.ActiveVariantUID, "map") then
 		Tracker:AddLocations("locations/5 - north_west.json")
 		Tracker:AddLocations("locations/6 - babel.json")
 		Tracker:AddLocations("locations/7 - jeweler.json")
+		-- Orb rando: enemy (orb) locations
+		Tracker:AddLocations("locations/8 - orb_rando.json")
 
 		-- Detailled maps (WIP)
 		-- Tracker:AddLocations("locations/area_south_cape.json")
@@ -52,8 +57,10 @@ end
 Tracker:AddLayouts("layouts/tracker.json")
 Tracker:AddLayouts("layouts/standard_broadcast.json")
 
-if _VERSION == "Lua 5.3" then
+-- autotracking.lua needs Lua 5.3+ (bitwise operators)
+local lua_version = tonumber(string.match(_VERSION or "", "(%d+%.%d+)")) or 0
+if lua_version >= 5.3 then
     ScriptHost:LoadScript("scripts/autotracking.lua")
 else
-    print("Auto-tracker is unsupported by your tracker version")
+    print("Auto-tracker is unsupported by your tracker version (" .. tostring(_VERSION) .. ")")
 end

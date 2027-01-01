@@ -2,241 +2,241 @@
   {
     "name": "UT Skeleton Cage",
     "type": "toggle",
-    "img": "images/items/orb.png",
-    "codes": "orb_UT_1"
+    "img": "images/items/orbs/UT_1.png",
+    "codes": "orb_UT_Skeleton_Cage"
   },
   {
     "name": "UT First Worm Door",
     "type": "toggle",
-    "img": "images/items/orb.png",
-    "codes": "orb_UT_2"
+    "img": "images/items/orbs/UT_2.png",
+    "codes": "orb_UT_First_Worm_Door"
   },
   {
     "name": "UT Second Worm Door",
     "type": "toggle",
-    "img": "images/items/orb.png",
+    "img": "images/items/orbs/UT_3.png",
     "codes": "orb_UT_3"
   },
   {
     "name": "UT West Room Bat Door",
     "type": "toggle",
-    "img": "images/items/orb.png",
+    "img": "images/items/orbs/UT_4.png",
     "codes": "orb_UT_4"
   },
   {
     "name": "UT Hidden Dark Space",
     "type": "toggle",
-    "img": "images/items/orb.png",
+    "img": "images/items/orbs/UT_5.png",
     "codes": "orb_UT_5"
   },
   {
     "name": "UT Red Skeleton Barrier 1",
     "type": "toggle",
-    "img": "images/items/orb.png",
+    "img": "images/items/orbs/UT_6.png",
     "codes": "orb_UT_6"
   },
   {
     "name": "UT Red Skeleton Barrier 2",
     "type": "toggle",
-    "img": "images/items/orb.png",
+    "img": "images/items/orbs/UT_7.png",
     "codes": "orb_UT_7"
   },
   {
     "name": "IR West Ladder",
     "type": "toggle",
-    "img": "images/items/orb.png",
+    "img": "images/items/orbs/IR_1.png",
     "codes": "orb_IR_1"
   },
   {
     "name": "IR Final Ladder",
     "type": "toggle",
-    "img": "images/items/orb.png",
+    "img": "images/items/orbs/IR_2.png",
     "codes": "orb_IR_2"
   },
   {
     "name": "IR Entrance Ladder",
     "type": "toggle",
-    "img": "images/items/orb.png",
+    "img": "images/items/orbs/IR_3.png",
     "codes": "orb_IR_3"
   },
   {
     "name": "IR Water Room Ramp",
     "type": "toggle",
-    "img": "images/items/orb.png",
+    "img": "images/items/orbs/IR_4.png",
     "codes": "orb_IR_4"
   },
   {
     "name": "IR East-West Freedan Ramp",
     "type": "toggle",
-    "img": "images/items/orb.png",
+    "img": "images/items/orbs/IR_5.png",
     "codes": "orb_IR_5"
   },
   {
     "name": "IR Diamond Block Stairs",
     "type": "toggle",
-    "img": "images/items/orb.png",
+    "img": "images/items/orbs/IR_6.png",
     "codes": "orb_IR_6"
   },
   {
     "name": "IR Singing Statue Stairs",
     "type": "toggle",
-    "img": "images/items/orb.png",
+    "img": "images/items/orbs/IR_7.png",
     "codes": "orb_IR_7"
   },
   {
     "name": "DM Tunnel Middle Fence",
     "type": "toggle",
-    "img": "images/items/orb.png",
+    "img": "images/items/orbs/DM_1.png",
     "codes": "orb_DM_1"
   },
   {
     "name": "DM Tunnel South Fence",
     "type": "toggle",
-    "img": "images/items/orb.png",
+    "img": "images/items/orbs/DM_2.png",
     "codes": "orb_DM_2"
   },
   {
     "name": "DM Tunnel North Fence",
     "type": "toggle",
-    "img": "images/items/orb.png",
+    "img": "images/items/orbs/DM_3.png",
     "codes": "orb_DM_3"
   },
   {
     "name": "DM Big Room Monster Cage",
     "type": "toggle",
-    "img": "images/items/orb.png",
+    "img": "images/items/orbs/DM_4.png",
     "codes": "orb_DM_4"
   },
   {
     "name": "DM Hidden Dark Space",
     "type": "toggle",
-    "img": "images/items/orb.png",
+    "img": "images/items/orbs/DM_5.png",
     "codes": "orb_DM_5"
   },
   {
     "name": "DM Ramp Room Worm Fence",
     "type": "toggle",
-    "img": "images/items/orb.png",
+    "img": "images/items/orbs/DM_6.png",
     "codes": "orb_DM_6"
   },
   {
     "name": "SG SE Topside Friar Barrier",
     "type": "toggle",
-    "img": "images/items/orb.png",
+    "img": "images/items/orbs/SG_1.png",
     "codes": "orb_SG_1"
   },
   {
     "name": "SG SE Darkside Chest Barrier",
     "type": "toggle",
-    "img": "images/items/orb.png",
+    "img": "images/items/orbs/SG_2.png",
     "codes": "orb_SG_2"
   },
   {
     "name": "SG SW Topside Cyber Barrier",
     "type": "toggle",
-    "img": "images/items/orb.png",
+    "img": "images/items/orbs/SG_3.png",
     "codes": "orb_SG_3"
   },
   {
     "name": "SG SW Topside Cyber Ledge",
     "type": "toggle",
-    "img": "images/items/orb.png",
+    "img": "images/items/orbs/SG_4.png",
     "codes": "orb_SG_4"
   },
   {
     "name": "SG SW Topside Worm Barrier",
     "type": "toggle",
-    "img": "images/items/orb.png",
+    "img": "images/items/orbs/SG_5.png",
     "codes": "orb_SG_5"
   },
   {
     "name": "SG SW Darkside Fire Cages",
     "type": "toggle",
-    "img": "images/items/orb.png",
+    "img": "images/items/orbs/SG_6.png",
     "codes": "orb_SG_6"
   },
   {
     "name": "MU Entrance Room Barrier",
     "type": "toggle",
-    "img": "images/items/orb.png",
+    "img": "images/items/orbs/MU_1.png",
     "codes": "orb_MU_1"
   },
   {
     "name": "MU Northeast Room Rock 1",
     "type": "toggle",
-    "img": "images/items/orb.png",
+    "img": "images/items/orbs/MU_2.png",
     "codes": "orb_MU_2"
   },
   {
     "name": "MU Northeast Room Rock 2",
     "type": "toggle",
-    "img": "images/items/orb.png",
+    "img": "images/items/orbs/MU_3.png",
     "codes": "orb_MU_3"
   },
   {
     "name": "MU West Room Slime Cages",
     "type": "toggle",
-    "img": "images/items/orb.png",
+    "img": "images/items/orbs/MU_4.png",
     "codes": "orb_MU_4"
   },
   {
     "name": "MU East-Facing Stone Head",
     "type": "toggle",
-    "img": "images/items/orb.png",
+    "img": "images/items/orbs/MU_5.png",
     "codes": "orb_MU_5"
   },
   {
     "name": "MU South-Facing Stone Head",
     "type": "toggle",
-    "img": "images/items/orb.png",
+    "img": "images/items/orbs/MU_6.png",
     "codes": "orb_MU_6"
   },
   {
     "name": "GW Archer Friar Barrier",
     "type": "toggle",
-    "img": "images/items/orb.png",
+    "img": "images/items/orbs/GW_1.png",
     "codes": "orb_GW_1"
   },
   {
     "name": "MK West Chest Shortcut",
     "type": "toggle",
-    "img": "images/items/orb.png",
+    "img": "images/items/orbs/MK_1.png",
     "codes": "orb_MK_1"
   },
   {
     "name": "AW Entrance Stairs",
     "type": "toggle",
-    "img": "images/items/orb.png",
+    "img": "images/items/orbs/AW_1.png",
     "codes": "orb_AW_1"
   },
   {
     "name": "AW Outer East Slider Hole",
     "type": "toggle",
-    "img": "images/items/orb.png",
+    "img": "images/items/orbs/AW_2.png",
     "codes": "orb_AW_2"
   },
   {
     "name": "AW Dark Space Corridor",
     "type": "toggle",
-    "img": "images/items/orb.png",
+    "img": "images/items/orbs/AW_3.png",
     "codes": "orb_AW_3"
   },
   {
     "name": "Pyramid Upper Dark Space",
     "type": "toggle",
-    "img": "images/items/orb.png",
+    "img": "images/items/orbs/P_1.png",
     "codes": "orb_P_1"
   },
   {
     "name": "JM First Barrier",
     "type": "toggle",
-    "img": "images/items/orb.png",
+    "img": "images/items/orbs/JM_1.png",
     "codes": "orb_JM_1"
   },
   {
     "name": "JM Second Barrier",
     "type": "toggle",
-    "img": "images/items/orb.png",
+    "img": "images/items/orbs/JM_2.png",
     "codes": "orb_JM_2"
   }
 ]

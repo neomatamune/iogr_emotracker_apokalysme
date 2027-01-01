@@ -150,32 +150,32 @@
 			{
 				"name": "Spike chest",
 				"access_rules": [
-					"@logic_dungeons/edwards prison - out, prison_key",
-					"@logic_dungeons/edwards prison - in, prison_key"
+					"@logic_dungeons/edwards prison - out, prison_key, orb_UT_First_Worm_Door",
+					"@logic_dungeons/edwards prison - in, orb_UT_First_Worm_Door"
 				],
 				"item_count": 1
 			},
 			{
 				"name": "Drop-down door chest",
 				"access_rules": [
-					"@logic_dungeons/edwards prison - out, prison_key",
-					"@logic_dungeons/edwards prison - in, prison_key"
+					"@logic_dungeons/edwards prison - out, prison_key, orb_UT_First_Worm_Door, orb_UT_3",
+					"@logic_dungeons/edwards prison - in, orb_UT_First_Worm_Door, orb_UT_3"
 				],
 				"item_count": 1
 			},
 			{
 				"name": "Skeleton Chest",
 				"access_rules": [
-					"@logic_dungeons/edwards prison - out, prison_key, @logic_switches/lily",
-					"@logic_dungeons/edwards prison - in"
+					"@logic_dungeons/edwards prison - out, prison_key, @logic_switches/lily, orb_UT_First_Worm_Door, orb_UT_3, orb_UT_4, orb_UT_5, orb_UT_6",
+					"@logic_dungeons/edwards prison - in, @logic_switches/lily, orb_UT_First_Worm_Door, orb_UT_3, orb_UT_4, orb_UT_5, orb_UT_6"
 				],
 				"item_count": 1
 			},
 			{
 				"name": "Barrel Room",
 				"access_rules": [
-					"@logic_dungeons/edwards prison - out, prison_key, @logic_switches/lily",
-					"@logic_dungeons/edwards prison - in"
+					"@logic_dungeons/edwards prison - out, prison_key, @logic_switches/lily, orb_UT_First_Worm_Door, orb_UT_3, orb_UT_4, orb_UT_5, orb_UT_6, orb_UT_7",
+					"@logic_dungeons/edwards prison - in, @logic_switches/lily, orb_UT_First_Worm_Door, orb_UT_3, orb_UT_4, orb_UT_5, orb_UT_6, orb_UT_7"
 				],
 				"item_count": 1
 			}
@@ -211,8 +211,8 @@
 			{
 				"name": "Sewer",
 				"access_rules": [
-					"@logic_dungeons/edwards prison - out, prison_key, @logic_switches/lily",
-					"@logic_dungeons/edwards prison - in"
+					"@logic_dungeons/edwards prison - out, prison_key, @logic_switches/lily, orb_UT_First_Worm_Door, orb_UT_3, orb_UT_4, orb_UT_5",
+					"@logic_dungeons/edwards prison - in, @logic_switches/lily, orb_UT_First_Worm_Door, orb_UT_3, orb_UT_4, orb_UT_5"
 				],
 				"item_count": 1
 			}
@@ -411,24 +411,54 @@
 			{
 				"name": "Singing Statue",
 				"access_rules": [
-					"@logic_dungeons/inca ruins - out, diamond_block, $oneWillAbility",
-					"@logic_dungeons/inca ruins - in"
+					"@logic_dungeons/inca ruins - out, $oneWillAbility, diamond_block",
+					"@logic_dungeons/inca ruins - out, $oneWillAbility, orb_IR_3",
+					"@logic_dungeons/inca ruins - out, diamond_block, orb_IR_1",
+					"@logic_dungeons/inca ruins - out, diamond_block, orb_IR_2",
+					"@logic_dungeons/inca ruins - out, orb_IR_1, orb_IR_3",
+					"@logic_dungeons/inca ruins - out, orb_IR_2, orb_IR_3",
+					"@logic_dungeons/inca ruins - in, $oneWillAbility, diamond_block",
+					"@logic_dungeons/inca ruins - in, $oneWillAbility, orb_IR_3",
+					"@logic_dungeons/inca ruins - in, diamond_block, orb_IR_1",
+					"@logic_dungeons/inca ruins - in, diamond_block, orb_IR_2",
+					"@logic_dungeons/inca ruins - in, orb_IR_1, orb_IR_3",
+					"@logic_dungeons/inca ruins - in, orb_IR_2, orb_IR_3"
 				],
 				"item_count": 1
 			},
 			{
 				"name": "River chest",
 				"access_rules": [
-					"@logic_dungeons/inca ruins - out, diamond_block, $oneWillAbility",
-					"@logic_dungeons/inca ruins - in"
+					"@logic_dungeons/inca ruins - out, diamond_block, orb_IR_2",
+					"@logic_dungeons/inca ruins - out, orb_IR_2, orb_IR_3",
+					"@logic_dungeons/inca ruins - out, $oneWillAbility, diamond_block, orb_IR_4, orb_IR_5",
+					"@logic_dungeons/inca ruins - out, $oneWillAbility, orb_IR_3, orb_IR_4, orb_IR_5",
+					"@logic_dungeons/inca ruins - out, diamond_block, orb_IR_1, orb_IR_4, orb_IR_5",
+					"@logic_dungeons/inca ruins - out, orb_IR_1, orb_IR_3, orb_IR_4, orb_IR_5",
+					"@logic_dungeons/inca ruins - in, diamond_block, orb_IR_2",
+					"@logic_dungeons/inca ruins - in, orb_IR_2, orb_IR_3",
+					"@logic_dungeons/inca ruins - in, $oneWillAbility, diamond_block, orb_IR_4, orb_IR_5",
+					"@logic_dungeons/inca ruins - in, $oneWillAbility, orb_IR_3, orb_IR_4, orb_IR_5",
+					"@logic_dungeons/inca ruins - in, diamond_block, orb_IR_1, orb_IR_4, orb_IR_5",
+					"@logic_dungeons/inca ruins - in, orb_IR_1, orb_IR_3, orb_IR_4, orb_IR_5"
 				],
 				"item_count": 1
 			},
 			{
 				"name": "Scuttlebugs chest",
 				"access_rules": [
-					"@logic_dungeons/inca ruins - out, diamond_block, $oneWillAbility",
-					"@logic_dungeons/inca ruins - in"
+					"@logic_dungeons/inca ruins - out, diamond_block, orb_IR_2",
+					"@logic_dungeons/inca ruins - out, orb_IR_2, orb_IR_3",
+					"@logic_dungeons/inca ruins - out, $oneWillAbility, diamond_block, orb_IR_4, orb_IR_5",
+					"@logic_dungeons/inca ruins - out, $oneWillAbility, orb_IR_3, orb_IR_4, orb_IR_5",
+					"@logic_dungeons/inca ruins - out, diamond_block, orb_IR_1, orb_IR_4, orb_IR_5",
+					"@logic_dungeons/inca ruins - out, orb_IR_1, orb_IR_3, orb_IR_4, orb_IR_5",
+					"@logic_dungeons/inca ruins - in, diamond_block, orb_IR_2",
+					"@logic_dungeons/inca ruins - in, orb_IR_2, orb_IR_3",
+					"@logic_dungeons/inca ruins - in, $oneWillAbility, diamond_block, orb_IR_4, orb_IR_5",
+					"@logic_dungeons/inca ruins - in, $oneWillAbility, orb_IR_3, orb_IR_4, orb_IR_5",
+					"@logic_dungeons/inca ruins - in, diamond_block, orb_IR_1, orb_IR_4, orb_IR_5",
+					"@logic_dungeons/inca ruins - in, orb_IR_1, orb_IR_3, orb_IR_4, orb_IR_5"
 				],
 				"item_count": 1
 			},
@@ -436,16 +466,28 @@
 				"name": "Statues chest",
 				"clear_as_group": false,
 				"access_rules": [
-					"@logic_dungeons/inca ruins - out, diamond_block, $oneWillAbility",
-					"@logic_dungeons/inca ruins - in, $oneWillAbility"
+					"@logic_dungeons/inca ruins - out, $oneWillAbility, diamond_block",
+					"@logic_dungeons/inca ruins - out, $oneWillAbility, orb_IR_3",
+					"@logic_dungeons/inca ruins - in, $oneWillAbility, diamond_block",
+					"@logic_dungeons/inca ruins - in, $oneWillAbility, orb_IR_3"
 				],
 				"item_count": 1
 			},
 			{
 				"name": "Castoth",
 				"access_rules": [
-					"@logic_dungeons/inca ruins - out, $incaDungeon",
-					"@logic_dungeons/inca ruins - in, $incaStartDungeon"
+					"@logic_dungeons/inca ruins - out, diamond_block, inca_statue_a, inca_statue_b, melody_wind, orb_IR_2",
+					"@logic_dungeons/inca ruins - out, inca_statue_a, inca_statue_b, melody_wind, orb_IR_2, orb_IR_3",
+					"@logic_dungeons/inca ruins - out, $oneWillAbility, diamond_block, inca_statue_a, inca_statue_b, melody_wind, orb_IR_4, orb_IR_5",
+					"@logic_dungeons/inca ruins - out, $oneWillAbility, inca_statue_a, inca_statue_b, melody_wind, orb_IR_3, orb_IR_4, orb_IR_5",
+					"@logic_dungeons/inca ruins - out, diamond_block, inca_statue_a, inca_statue_b, melody_wind, orb_IR_1, orb_IR_4, orb_IR_5",
+					"@logic_dungeons/inca ruins - out, inca_statue_a, inca_statue_b, melody_wind, orb_IR_1, orb_IR_3, orb_IR_4, orb_IR_5",
+					"@logic_dungeons/inca ruins - in, diamond_block, inca_statue_a, inca_statue_b, melody_wind, orb_IR_2",
+					"@logic_dungeons/inca ruins - in, inca_statue_a, inca_statue_b, melody_wind, orb_IR_2, orb_IR_3",
+					"@logic_dungeons/inca ruins - in, $oneWillAbility, diamond_block, inca_statue_a, inca_statue_b, melody_wind, orb_IR_4, orb_IR_5",
+					"@logic_dungeons/inca ruins - in, $oneWillAbility, inca_statue_a, inca_statue_b, melody_wind, orb_IR_3, orb_IR_4, orb_IR_5",
+					"@logic_dungeons/inca ruins - in, diamond_block, inca_statue_a, inca_statue_b, melody_wind, orb_IR_1, orb_IR_4, orb_IR_5",
+					"@logic_dungeons/inca ruins - in, inca_statue_a, inca_statue_b, melody_wind, orb_IR_1, orb_IR_3, orb_IR_4, orb_IR_5"
 				],
 				"hosted_item": "mystic_statue_1"
 			}
@@ -461,24 +503,54 @@
 			{
 				"name": "Wind Cliff",
 				"access_rules": [
-					"@logic_dungeons/inca ruins - out, diamond_block, $oneWillAbility",
-					"@logic_dungeons/inca ruins - in"
+					"@logic_dungeons/inca ruins - out, $oneWillAbility, diamond_block",
+					"@logic_dungeons/inca ruins - out, $oneWillAbility, orb_IR_3",
+					"@logic_dungeons/inca ruins - out, diamond_block, orb_IR_1",
+					"@logic_dungeons/inca ruins - out, diamond_block, orb_IR_2",
+					"@logic_dungeons/inca ruins - out, orb_IR_1, orb_IR_3",
+					"@logic_dungeons/inca ruins - out, orb_IR_2, orb_IR_3",
+					"@logic_dungeons/inca ruins - in, $oneWillAbility, diamond_block",
+					"@logic_dungeons/inca ruins - in, $oneWillAbility, orb_IR_3",
+					"@logic_dungeons/inca ruins - in, diamond_block, orb_IR_1",
+					"@logic_dungeons/inca ruins - in, diamond_block, orb_IR_2",
+					"@logic_dungeons/inca ruins - in, orb_IR_1, orb_IR_3",
+					"@logic_dungeons/inca ruins - in, orb_IR_2, orb_IR_3"
 				],
 				"item_count": 1
 			},
 			{
 				"name": "Middle Section",
 				"access_rules": [
-					"@logic_dungeons/inca ruins - out, diamond_block, $oneWillAbility",
-					"@logic_dungeons/inca ruins - in"
+					"@logic_dungeons/inca ruins - out, diamond_block, orb_IR_2",
+					"@logic_dungeons/inca ruins - out, orb_IR_2, orb_IR_3",
+					"@logic_dungeons/inca ruins - out, $oneWillAbility, diamond_block, orb_IR_4, orb_IR_5",
+					"@logic_dungeons/inca ruins - out, $oneWillAbility, orb_IR_3, orb_IR_4, orb_IR_5",
+					"@logic_dungeons/inca ruins - out, diamond_block, orb_IR_1, orb_IR_4, orb_IR_5",
+					"@logic_dungeons/inca ruins - out, orb_IR_1, orb_IR_3, orb_IR_4, orb_IR_5",
+					"@logic_dungeons/inca ruins - in, diamond_block, orb_IR_2",
+					"@logic_dungeons/inca ruins - in, orb_IR_2, orb_IR_3",
+					"@logic_dungeons/inca ruins - in, $oneWillAbility, diamond_block, orb_IR_4, orb_IR_5",
+					"@logic_dungeons/inca ruins - in, $oneWillAbility, orb_IR_3, orb_IR_4, orb_IR_5",
+					"@logic_dungeons/inca ruins - in, diamond_block, orb_IR_1, orb_IR_4, orb_IR_5",
+					"@logic_dungeons/inca ruins - in, orb_IR_1, orb_IR_3, orb_IR_4, orb_IR_5"
 				],
 				"item_count": 1
 			},
 			{
 				"name": "Pedestals Cliff",
 				"access_rules": [
-					"@logic_dungeons/inca ruins - out, diamond_block, $oneWillAbility, melody_wind",
-					"@logic_dungeons/inca ruins - in, melody_wind"
+					"@logic_dungeons/inca ruins - out, diamond_block, melody_wind, orb_IR_2",
+					"@logic_dungeons/inca ruins - out, melody_wind, orb_IR_2, orb_IR_3",
+					"@logic_dungeons/inca ruins - out, $oneWillAbility, diamond_block, melody_wind, orb_IR_4, orb_IR_5",
+					"@logic_dungeons/inca ruins - out, $oneWillAbility, melody_wind, orb_IR_3, orb_IR_4, orb_IR_5",
+					"@logic_dungeons/inca ruins - out, diamond_block, melody_wind, orb_IR_1, orb_IR_4, orb_IR_5",
+					"@logic_dungeons/inca ruins - out, melody_wind, orb_IR_1, orb_IR_3, orb_IR_4, orb_IR_5",
+					"@logic_dungeons/inca ruins - in, diamond_block, melody_wind, orb_IR_2",
+					"@logic_dungeons/inca ruins - in, melody_wind, orb_IR_2, orb_IR_3",
+					"@logic_dungeons/inca ruins - in, $oneWillAbility, diamond_block, melody_wind, orb_IR_4, orb_IR_5",
+					"@logic_dungeons/inca ruins - in, $oneWillAbility, melody_wind, orb_IR_3, orb_IR_4, orb_IR_5",
+					"@logic_dungeons/inca ruins - in, diamond_block, melody_wind, orb_IR_1, orb_IR_4, orb_IR_5",
+					"@logic_dungeons/inca ruins - in, melody_wind, orb_IR_1, orb_IR_3, orb_IR_4, orb_IR_5"
 				],
 				"item_count": 1
 			}

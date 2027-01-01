@@ -84,56 +84,66 @@
 				"name": "Gaia",
 				"clear_as_group": false,
 				"access_rules": [
-					"@logic_dungeons/pyramid - out",
-					"pyramid_entranceDown_start"
+					"@logic_dungeons/pyramid - out, psycho_slide, orb_P_1",
+					"@logic_dungeons/pyramid - out, spin_dash, orb_P_1",
+					"pyramid_entranceDown_start, psycho_slide, orb_P_1",
+					"pyramid_entranceDown_start, spin_dash, orb_P_1"
 				],
 				"item_count": 1
 			},
 			{
 				"name": "Entrance",
 				"access_rules": [
-					"@logic_dungeons/pyramid - out, aura",
-					"pyramid_entranceDown_start, aura"
+					"@logic_dungeons/pyramid - out, aura, psycho_slide, orb_P_1",
+					"@logic_dungeons/pyramid - out, aura, spin_dash, orb_P_1",
+					"pyramid_entranceDown_start, aura, psycho_slide, orb_P_1",
+					"pyramid_entranceDown_start, aura, spin_dash, orb_P_1"
 				],
 				"item_count": 1
 			},
 			{
 				"name": "Room 2 chest",
 				"access_rules": [
-					"@logic_dungeons/pyramid - out, aura",
-					"pyramid_entranceDown_start"
+					"@logic_dungeons/pyramid - out, aura, psycho_slide, orb_P_1",
+					"@logic_dungeons/pyramid - out, aura, spin_dash, orb_P_1",
+					"pyramid_entranceDown_start, aura, psycho_slide, orb_P_1",
+					"pyramid_entranceDown_start, aura, spin_dash, orb_P_1"
 				],
 				"item_count": 1
 			},
 			{
 				"name": "Room 3 chest",
 				"access_rules": [
-					"@logic_dungeons/pyramid - out, aura, spin_dash",
-					"pyramid_entranceDown_start, spin_dash"
+					"@logic_dungeons/pyramid - out, aura, spin_dash, orb_P_1",
+					"pyramid_entranceDown_start, aura, spin_dash, orb_P_1"
 				],
 				"item_count": 1
 			},
 			{
 				"name": "Room 4 chest",
 				"access_rules": [
-					"@logic_dungeons/pyramid - out, aura, spin_dash",
-					"pyramid_entranceDown_start, aura, spin_dash"
+					"@logic_dungeons/pyramid - out, aura, spin_dash, orb_P_1",
+					"pyramid_entranceDown_start, aura, spin_dash, orb_P_1"
 				],
 				"item_count": 1
 			},
 			{
 				"name": "Room 5 chest",
 				"access_rules": [
-					"@logic_dungeons/pyramid - out, aura",
-					"pyramid_entranceDown_start, aura"
+					"@logic_dungeons/pyramid - out, aura, psycho_slide, orb_P_1",
+					"@logic_dungeons/pyramid - out, aura, spin_dash, orb_P_1",
+					"pyramid_entranceDown_start, aura, psycho_slide, orb_P_1",
+					"pyramid_entranceDown_start, aura, spin_dash, orb_P_1"
 				],
 				"item_count": 1
 			},
 			{
 				"name": "Mummy Queen",
 				"access_rules": [
-					"@logic_dungeons/pyramid - out, journal, hieroglyph_count:6",
-					"pyramid_entranceDown_start"
+					"@logic_dungeons/pyramid - out, aura, hieroglyph_count:6, journal, psycho_slide, orb_P_1",
+					"@logic_dungeons/pyramid - out, aura, hieroglyph_count:6, journal, spin_dash, orb_P_1",
+					"pyramid_entranceDown_start, aura, hieroglyph_count:6, journal, psycho_slide, orb_P_1",
+					"pyramid_entranceDown_start, aura, hieroglyph_count:6, journal, spin_dash, orb_P_1"
 				],
 				"hosted_item": "mystic_statue_5"
 			}
@@ -153,8 +163,8 @@
 				"name": "Hieroglyph 1",
 				"chest_unopened_img": "images/objectives/H1.png",
 				"access_rules": [
-					"@logic_dungeons/pyramid - out, aura, spin_dash",
-					"pyramid_entranceDown_start, spin_dash"
+					"@logic_dungeons/pyramid - out, aura, spin_dash, orb_P_1",
+					"pyramid_entranceDown_start, aura, spin_dash, orb_P_1"
 				],
 				"item_count": 1
 			},
@@ -162,8 +172,10 @@
 				"name": "Hieroglyph 2",
 				"chest_unopened_img": "images/objectives/H2.png",
 				"access_rules": [
-					"@logic_dungeons/pyramid - out, aura",
-					"pyramid_entranceDown_start"
+					"@logic_dungeons/pyramid - out, aura, psycho_slide, orb_P_1",
+					"@logic_dungeons/pyramid - out, aura, spin_dash, orb_P_1",
+					"pyramid_entranceDown_start, aura, psycho_slide, orb_P_1",
+					"pyramid_entranceDown_start, aura, spin_dash, orb_P_1"
 				],
 				"item_count": 1
 			},
@@ -171,8 +183,10 @@
 				"name": "Hieroglyph 3",
 				"chest_unopened_img": "images/objectives/H3.png",
 				"access_rules": [
-					"@logic_dungeons/pyramid - out, aura, @logic_dungeons/pyramid - room 3",
-					"pyramid_entranceDown_start, @logic_dungeons/pyramid - room 3"
+					"@logic_dungeons/pyramid - out, aura, psycho_slide, orb_P_1",
+					"@logic_dungeons/pyramid - out, aura, spin_dash, orb_P_1",
+					"pyramid_entranceDown_start, aura, psycho_slide, orb_P_1",
+					"pyramid_entranceDown_start, aura, spin_dash, orb_P_1"
 				],
 				"item_count": 1
 			},
@@ -180,8 +194,8 @@
 				"name": "Hieroglyph 4",
 				"chest_unopened_img": "images/objectives/H4.png",
 				"access_rules": [
-					"@logic_dungeons/pyramid - out, aura, spin_dash",
-					"pyramid_entranceDown_start, aura, spin_dash"
+					"@logic_dungeons/pyramid - out, aura, spin_dash, orb_P_1",
+					"pyramid_entranceDown_start, aura, spin_dash, orb_P_1"
 				],
 				"item_count": 1
 			},
@@ -189,8 +203,10 @@
 				"name": "Hieroglyph 5",
 				"chest_unopened_img": "images/objectives/H5.png",
 				"access_rules": [
-					"@logic_dungeons/pyramid - out, aura",
-					"pyramid_entranceDown_start, aura"
+					"@logic_dungeons/pyramid - out, aura, psycho_slide, orb_P_1",
+					"@logic_dungeons/pyramid - out, aura, spin_dash, orb_P_1",
+					"pyramid_entranceDown_start, aura, psycho_slide, orb_P_1",
+					"pyramid_entranceDown_start, aura, spin_dash, orb_P_1"
 				],
 				"item_count": 1
 			},
@@ -199,8 +215,10 @@
 				"chest_unopened_img": "images/objectives/H6.png",
 				"clear_as_group": false,
 				"access_rules": [
-					"@logic_dungeons/pyramid - out, aura",
-					"pyramid_entranceDown_start, aura"
+					"@logic_dungeons/pyramid - out, aura, psycho_slide, orb_P_1",
+					"@logic_dungeons/pyramid - out, aura, spin_dash, orb_P_1",
+					"pyramid_entranceDown_start, aura, psycho_slide, orb_P_1",
+					"pyramid_entranceDown_start, aura, spin_dash, orb_P_1"
 				],
 				"item_count": 1
 			}
@@ -222,16 +240,20 @@
 			{
 				"name": "Entrance - Top",
 				"access_rules": [
-					"@logic_dungeons/pyramid - out",
-					"pyramid_entranceDown_start"
+					"@logic_dungeons/pyramid - out, psycho_slide, orb_P_1",
+					"@logic_dungeons/pyramid - out, spin_dash, orb_P_1",
+					"pyramid_entranceDown_start, psycho_slide, orb_P_1",
+					"pyramid_entranceDown_start, spin_dash, orb_P_1"
 				],
 				"item_count": 1
 			},
 			{
 				"name": "Entrance - Bottom",
 				"access_rules": [
-					"@logic_dungeons/pyramid - out, aura",
-					"pyramid_entranceDown_start"
+					"@logic_dungeons/pyramid - out, aura, psycho_slide, orb_P_1",
+					"@logic_dungeons/pyramid - out, aura, spin_dash, orb_P_1",
+					"pyramid_entranceDown_start, aura, psycho_slide, orb_P_1",
+					"pyramid_entranceDown_start, aura, spin_dash, orb_P_1"
 				],
 				"item_count": 1
 			}

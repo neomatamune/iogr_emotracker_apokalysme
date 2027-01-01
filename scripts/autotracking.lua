@@ -1199,7 +1199,6 @@ function updateTrackerLocationOpenedChests(segment, map, location, address, flag
             if sections[i-1].Name == location then
                 local value = ReadU8(segment, address)
                 local flagTest = value & flag
-                print(map, location, address, flag, flagTest)
 
                 local count = 1
                 if flagTest ~= 0 then
@@ -1211,11 +1210,93 @@ function updateTrackerLocationOpenedChests(segment, map, location, address, flag
     end
 end
 
-function testEnemiesDrops(segment, map, location, address, flag)
+--[[
+	   Watch : updateTrackerLocationOpenedChestsMulti()
+ Description : Like updateTrackerLocationOpenedChests, but for a single
+   section with item_count > 1 fed by several INDEPENDENT flags (e.g.
+   Babel "Entrance", Dao "Letter guy" - one physical section that grants
+   several items, each gated by its own switch). AvailableChestCount is
+   set to the number of flags still unset (remaining items), not just 0/1.
+   Arguments : segment, map, location, item_count, pairs ({addr1,flag1,addr2,flag2,...})
+--]]
+function updateTrackerLocationOpenedChestsMulti(segment, map, location, item_count, pairs)
 
-	local value = ReadU8(segment, address)
-    local flagTest = value & flag
-    print(map, location, address, flag, flagTest)
+	local map_data = Tracker:FindObjectForCode(map)
+
+    if map_data then
+        local sections = map_data.Sections
+        for i = 1,sections.Count do
+            if sections[i-1].Name == location then
+                local remaining = item_count
+                for p = 1, #pairs, 2 do
+                    -- Direct AutoTracker read (not segment-relative): the
+                    -- 2 flags of a multi-item section can straddle two
+                    -- different memory-watch ranges (e.g. Babel's
+                    -- "Entrance" mixes a 0x0A5x chest-range flag with a
+                    -- 0x0A1x switches-range flag), so this can't use the
+                    -- local `segment` buffer like the single-flag helper.
+                    local value = AutoTracker:ReadU8(pairs[p], 0)
+                    if (value & pairs[p+1]) ~= 0 then
+                        remaining = remaining - 1
+                    end
+                end
+                if remaining < 0 then remaining = 0 end
+                sections[i-1].AvailableChestCount = remaining
+            end
+        end
+    end
+end
+
+-- Orb-rando toggle items: each sets its own fixed WRAM barrier flag
+-- (Switches_New $A20-$A33, "switch $100+" range) when the item is
+-- received, independent of which fixed enemy location granted it.
+-- Reuses the generic toggle-item pattern (see updateTrackerUsedItems).
+ORB_ITEM_ADD = {
+	{ "orb_UT_Skeleton_Cage", 0x7e0a20, 0x02 }, { "orb_UT_First_Worm_Door", 0x7e0a20, 0x04 },
+	{ "orb_UT_3", 0x7e0a20, 0x08 }, { "orb_UT_4", 0x7e0a20, 0x20 },
+	{ "orb_UT_5", 0x7e0a22, 0x40 }, { "orb_UT_6", 0x7e0a22, 0x80 },
+	{ "orb_UT_7", 0x7e0a23, 0x01 },
+	{ "orb_IR_1", 0x7e0a21, 0x20 }, { "orb_IR_2", 0x7e0a21, 0x40 },
+	{ "orb_IR_3", 0x7e0a21, 0x80 }, { "orb_IR_4", 0x7e0a21, 0x10 },
+	{ "orb_IR_5", 0x7e0a21, 0x08 }, { "orb_IR_6", 0x7e0a21, 0x04 },
+	{ "orb_IR_7", 0x7e0a22, 0x01 },
+	{ "orb_DM_1", 0x7e0a26, 0x10 }, { "orb_DM_2", 0x7e0a26, 0x20 },
+	{ "orb_DM_3", 0x7e0a26, 0x40 }, { "orb_DM_4", 0x7e0a24, 0x04 },
+	{ "orb_DM_5", 0x7e0a26, 0x04 }, { "orb_DM_6", 0x7e0a24, 0x08 },
+	{ "orb_SG_1", 0x7e0a26, 0x80 }, { "orb_SG_2", 0x7e0a26, 0x01 },
+	{ "orb_SG_3", 0x7e0a24, 0x10 }, { "orb_SG_4", 0x7e0a25, 0x08 },
+	{ "orb_SG_5", 0x7e0a25, 0x10 }, { "orb_SG_6", 0x7e0a26, 0x02 },
+	{ "orb_MU_1", 0x7e0a27, 0x20 }, { "orb_MU_2", 0x7e0a27, 0x40 },
+	{ "orb_MU_3", 0x7e0a27, 0x80 }, { "orb_MU_4", 0x7e0a28, 0x04 },
+	{ "orb_MU_5", 0x7e0a28, 0x02 }, { "orb_MU_6", 0x7e0a28, 0x01 },
+	{ "orb_GW_1", 0x7e0a2a, 0x08 },
+	{ "orb_MK_1", 0x7e0a2d, 0x01 },
+	{ "orb_AW_1", 0x7e0a2d, 0x10 }, { "orb_AW_2", 0x7e0a2d, 0x08 },
+	{ "orb_AW_3", 0x7e0a2d, 0x80 },
+	{ "orb_P_1", 0x7e0a2e, 0x08 },
+	{ "orb_JM_1", 0x7e0a33, 0x04 }, { "orb_JM_2", 0x7e0a33, 0x08 },
+}
+
+--[[
+	Watch : watchOrbRandoFromMemorySegment()
+ Description : Watch for orb-rando barrier/item flags to update the
+               40 orb toggle items (map variant only).
+   Arguments : segment
+--]]
+function watchOrbRandoFromMemorySegment(segment)
+	if not isInGame() then
+		return false
+	end
+
+	InvalidateReadCaches()
+
+	if AUTOTRACKER_ENABLE_ITEM_TRACKING then
+		for i = 1, #ORB_ITEM_ADD do
+			-- updateTrackerObjectives is a plain Active-flag toggle
+			-- (no "used" bookkeeping needed for orb barrier state).
+			updateTrackerObjectives(segment, ORB_ITEM_ADD[i][1], ORB_ITEM_ADD[i][2], ORB_ITEM_ADD[i][3])
+		end
+	end
 end
 
 --[[
@@ -1234,7 +1315,65 @@ function watchSwitchesFromSecondBankSegment(segment)
         Test autotracking locations
     --]]
 
-    updateTrackerLocationOpenedChests(segment, "@South Cape - Dark Spaces", "Church roof", 0x7e0b34 , 0x01)
+	-- Dark Space 'visited' autotracking (36), generated by
+	-- tools/emotracker_orb_logic/generate_dark_spaces2.py from iogr.asr's
+	-- Lut_TrackerItemFlagsByArea table (flagnum = 0x9A0 + index)
+	-- South Cape - Dark Spaces
+	updateTrackerLocationOpenedChests(segment, "@South Cape - Dark Spaces", "Church roof", 0x7e0b34, 0x01)  -- Cape idx 0x0
+	-- Edward's Prison - Dark Spaces
+	updateTrackerLocationOpenedChests(segment, "@Edward's Prison - Dark Spaces", "Prison", 0x7e0b34, 0x02)  -- EdDg idx 0x1
+	updateTrackerLocationOpenedChests(segment, "@Edward's Prison - Dark Spaces", "Sewer", 0x7e0b34, 0x04)  -- EdDg idx 0x2
+	-- Itoryville - Dark Spaces
+	updateTrackerLocationOpenedChests(segment, "@Itoryville - Dark Spaces", "City", 0x7e0b34, 0x08)  -- Itry idx 0x3
+	-- Incan Ruins - Dark Spaces
+	updateTrackerLocationOpenedChests(segment, "@Incan Ruins - Dark Spaces", "Wind Cliff", 0x7e0b34, 0x10)  -- Inca idx 0x4
+	updateTrackerLocationOpenedChests(segment, "@Incan Ruins - Dark Spaces", "Middle Section", 0x7e0b34, 0x20)  -- Inca idx 0x5
+	updateTrackerLocationOpenedChests(segment, "@Incan Ruins - Dark Spaces", "Pedestals Cliff", 0x7e0b34, 0x40)  -- Inca idx 0x6
+	-- Freejia - Dark Spaces
+	updateTrackerLocationOpenedChests(segment, "@Freejia - Dark Spaces", "City", 0x7e0b34, 0x80)  -- Frej idx 0x7
+	-- Diamond Mine - Dark Spaces
+	updateTrackerLocationOpenedChests(segment, "@Diamond Mine - Dark Spaces", "Buried Miner Room", 0x7e0b35, 0x01)  -- Mine idx 0x8
+	updateTrackerLocationOpenedChests(segment, "@Diamond Mine - Dark Spaces", "Pre Friar", 0x7e0b35, 0x02)  -- Mine idx 0x9
+	updateTrackerLocationOpenedChests(segment, "@Diamond Mine - Dark Spaces", "Dark Friar", 0x7e0b35, 0x04)  -- Mine idx 0xa
+	-- Sky Garden - Dark Spaces
+	updateTrackerLocationOpenedChests(segment, "@Sky Garden - Dark Spaces", "Entrance", 0x7e0b35, 0x08)  -- SkGn idx 0xb
+	updateTrackerLocationOpenedChests(segment, "@Sky Garden - Dark Spaces", "South East", 0x7e0b35, 0x10)  -- SkGn idx 0xc
+	updateTrackerLocationOpenedChests(segment, "@Sky Garden - Dark Spaces", "South West", 0x7e0b35, 0x20)  -- SkGn idx 0xd
+	updateTrackerLocationOpenedChests(segment, "@Sky Garden - Dark Spaces", "West - Below", 0x7e0b35, 0x40)  -- SkGn idx 0xe
+	-- Seaside Palace - Dark Spaces
+	updateTrackerLocationOpenedChests(segment, "@Seaside Palace - Dark Spaces", "Entrance", 0x7e0b35, 0x80)  -- SeaP idx 0xf
+	-- Mu - Dark Spaces
+	updateTrackerLocationOpenedChests(segment, "@Mu - Dark Spaces", "Middle Level", 0x7e0b36, 0x01)  -- Mu idx 0x10
+	updateTrackerLocationOpenedChests(segment, "@Mu - Dark Spaces", "Slider", 0x7e0b36, 0x02)  -- Mu idx 0x11
+	-- Angel Village - Dark Spaces
+	updateTrackerLocationOpenedChests(segment, "@Angel Village - Dark Spaces", "City", 0x7e0b36, 0x04)  -- Angl idx 0x12
+	-- Watermia - Dark Spaces
+	updateTrackerLocationOpenedChests(segment, "@Watermia - Dark Spaces", "City", 0x7e0b36, 0x08)  -- Wtma idx 0x13
+	-- Great Wall - Dark Spaces
+	updateTrackerLocationOpenedChests(segment, "@Great Wall - Dark Spaces", "Slide", 0x7e0b36, 0x10)  -- GtWl idx 0x14
+	updateTrackerLocationOpenedChests(segment, "@Great Wall - Dark Spaces", "Spin Dash Dark Space", 0x7e0b36, 0x20)  -- GtWl idx 0x15
+	updateTrackerLocationOpenedChests(segment, "@Great Wall - Dark Spaces", "Statues Room", 0x7e0b36, 0x40)  -- GtWl idx 0x16
+	-- Euro - Dark Spaces
+	updateTrackerLocationOpenedChests(segment, "@Euro - Dark Spaces", "City", 0x7e0b36, 0x80)  -- Euro idx 0x17
+	-- Mt. Temple - Dark Spaces
+	updateTrackerLocationOpenedChests(segment, "@Mt. Temple - Dark Spaces", "Entrance", 0x7e0b37, 0x01)  -- Kres idx 0x18
+	updateTrackerLocationOpenedChests(segment, "@Mt. Temple - Dark Spaces", "Room 4", 0x7e0b37, 0x02)  -- Kres idx 0x19
+	updateTrackerLocationOpenedChests(segment, "@Mt. Temple - Dark Spaces", "SlideRoom", 0x7e0b37, 0x04)  -- Kres idx 0x1a
+	-- Natives' Village - Dark Spaces
+	updateTrackerLocationOpenedChests(segment, "@Natives' Village - Dark Spaces", "City", 0x7e0b37, 0x08)  -- NtVl idx 0x1b
+	-- Ankor Wat - Dark Spaces
+	updateTrackerLocationOpenedChests(segment, "@Ankor Wat - Dark Spaces", "Garden - Entrance", 0x7e0b37, 0x10)  -- Ankr idx 0x1c
+	updateTrackerLocationOpenedChests(segment, "@Ankor Wat - Dark Spaces", "Earthquaker Dark Space", 0x7e0b37, 0x20)  -- Ankr idx 0x1d
+	updateTrackerLocationOpenedChests(segment, "@Ankor Wat - Dark Spaces", "Main Hall", 0x7e0b37, 0x40)  -- Ankr idx 0x1e
+	-- Dao - Dark Spaces
+	updateTrackerLocationOpenedChests(segment, "@Dao - Dark Spaces", "City", 0x7e0b37, 0x80)  -- Dao idx 0x1f
+	-- Pyramid - Dark Spaces
+	updateTrackerLocationOpenedChests(segment, "@Pyramid - Dark Spaces", "Entrance - Top", 0x7e0b38, 0x01)  -- Pymd idx 0x20
+	updateTrackerLocationOpenedChests(segment, "@Pyramid - Dark Spaces", "Entrance - Bottom", 0x7e0b38, 0x02)  -- Pymd idx 0x21
+	-- Babel - Dark Spaces
+	updateTrackerLocationOpenedChests(segment, "@Babel - Dark Spaces", "Entrance", 0x7e0b38, 0x04)  -- Babl idx 0x22
+	updateTrackerLocationOpenedChests(segment, "@Babel - Dark Spaces", "Top", 0x7e0b38, 0x08)  -- Babl idx 0x23
+
 end
 --[[
 	   Watch : watchChestSwitchesFromMemorySegment()
@@ -1248,56 +1387,129 @@ function watchChestSwitchesFromMemorySegment(segment)
 
     InvalidateReadCaches()
 
-    --[[
-        Test autotracking locations
-    --]]
+    -- (South Cape / Incan Ruins Entrance now covered by the full location
+    -- autotracking block below, generated from switch_map.py)
 
-    updateTrackerLocationOpenedChests(segment, "@South Cape - Items", "School Red Jewel", 0x7e0a50 , 0x02)
-    updateTrackerLocationOpenedChests(segment, "@South Cape - Items", "Lance House Red Jewel", 0x7e0a50 , 0x01)
-    updateTrackerLocationOpenedChests(segment, "@Incan Ruins - Items", "Entrance", 0x7e0a40 , 0x10)
-    
-    testEnemiesDrops(segment, "@Underground Tunnel - Enemies", "Worm for East Skeleton Cage", 0x7e0a45, 0x80)
-    testEnemiesDrops(segment, "@Underground Tunnel - Enemies", "Worm for East Door", 0x7e0a46, 0x01)
-    testEnemiesDrops(segment, "@Underground Tunnel - Enemies", "Worm for South Door", 0x7e0a46, 0x02)
-    testEnemiesDrops(segment, "@Underground Tunnel - Enemies", "Bat for West Door", 0x7e0a46, 0x04)
-    testEnemiesDrops(segment, "@Underground Tunnel - Enemies", "Worm for Appearing Dark Space", 0x7e0a46, 0x08)
-    testEnemiesDrops(segment, "@Underground Tunnel - Enemies", "Red Skeleton 1", 0x7e0a46, 0x10)
-    testEnemiesDrops(segment, "@Underground Tunnel - Enemies", "Red Skeleton 2", 0x7e0a46, 0x20)
-    testEnemiesDrops(segment, "@Incan Ruins - Enemies", "4-Way for West Ladder", 0x7e0a46, 0x40)
-    testEnemiesDrops(segment, "@Incan Ruins - Enemies", "4-Way for SE Ladder", 0x7e0a46, 0x80)
-    testEnemiesDrops(segment, "@Incan Ruins - Enemies", "4-Way for NE Ladder", 0x7e0a47, 0x01)
-    testEnemiesDrops(segment, "@Incan Ruins - Enemies", "Whirligig for N/S Ramp", 0x7e0a47, 0x02)
-    testEnemiesDrops(segment, "@Incan Ruins - Enemies", "Whirligig for E/W Ramp", 0x7e0a47, 0x04)
-    testEnemiesDrops(segment, "@Incan Ruins - Enemies", "4-Way West of Diamond Block Room", 0x7e0a47, 0x08)
-    testEnemiesDrops(segment, "@Incan Ruins - Enemies", "4-Way Before Singing Statue", 0x7e0a47, 0x10)
-    testEnemiesDrops(segment, "@Diamond Mine - Enemies", "Lizard for Tunnel Middle Fence", 0x7e0a47, 0x20)
-    testEnemiesDrops(segment, "@Diamond Mine - Enemies", "Eye for Tunnel South Fence", 0x7e0a47, 0x40)
-    testEnemiesDrops(segment, "@Diamond Mine - Enemies", "Eye for Tunnel North Fence", 0x7e0a47, 0x80)
-    testEnemiesDrops(segment, "@Diamond Mine - Enemies", "Worm for Big Room Cage", 0x7e0a48, 0x01)
-    testEnemiesDrops(segment, "@Diamond Mine - Enemies", "Worm for Appearing Dark Space", 0x7e0a48, 0x02)
-    testEnemiesDrops(segment, "@Diamond Mine - Enemies", "Worm for Friar Ramp Fence", 0x7e0a48, 0x04)
-    testEnemiesDrops(segment, "@Sky Garden - Enemies", "(SE) Top Robot for Center Barrier", 0x7e0a48, 0x08)
-    testEnemiesDrops(segment, "@Sky Garden - Enemies", "(SE) Bottom Robot for Chest", 0x7e0a48, 0x10)
-    testEnemiesDrops(segment, "@Sky Garden - Enemies", "(SW) Top Robot for Peg Gate", 0x7e0a48, 0x20)
-    testEnemiesDrops(segment, "@Sky Garden - Enemies", "(SW) Top Robot for Robot Ramp", 0x7e0a48, 0x40)
-    testEnemiesDrops(segment, "@Sky Garden - Enemies", "(SW) Top Worm for West Gate", 0x7e0a48, 0x80)
-    testEnemiesDrops(segment, "@Sky Garden - Enemies", "(SW) Bot Robot for Fire Cages", 0x7e0a52, 0x01)
-    testEnemiesDrops(segment, "@Mu - Enemies", "Entrance Golem for Gate", 0x7e0a52, 0x02)
-    testEnemiesDrops(segment, "@Mu - Enemies", "NE Droplet for Rock 1", 0x7e0a52, 0x04)
-    testEnemiesDrops(segment, "@Mu - Enemies", "NE Droplet for Rock 2", 0x7e0a52, 0x08)
-    testEnemiesDrops(segment, "@Mu - Enemies", "West Slime for Slime Cages", 0x7e0a52, 0x10)
-    testEnemiesDrops(segment, "@Mu - Enemies", "SE Golem for East-facing Head", 0x7e0a52, 0x20)
-    testEnemiesDrops(segment, "@Mu - Enemies", "SE Golem for South-facing Head", 0x7e0a52, 0x40)
-    testEnemiesDrops(segment, "@Great Wall - Enemies", "Archer for Friar Gate", 0x7e0a52, 0x80)
-    -- testEnemiesDrops(segment, "@Great Wall - Enemies", "Fanger (not randomized)", 0x7e0a53, 0x01)
-    testEnemiesDrops(segment, "@Mt. Temple - Enemies", "Skull for Drops Chest 1 Shortcut", 0x7e0a53, 0x02)
-    testEnemiesDrops(segment, "@Ankor Wat - Enemies", "Scarab for Outer South Stair", 0x7e0a53, 0x04)
-    testEnemiesDrops(segment, "@Ankor Wat - Enemies", "Scarab for Outer East Slider Hole", 0x7e0a53, 0x08)
-    --testEnemiesDrops(segment, "@Ankor Wat - Enemies", "Pit Exit (not randomized)", 0x7e0a53, 0x10)
-    testEnemiesDrops(segment, "@Ankor Wat - Enemies", "Skull for Inner East DS Hall", 0x7e0a53, 0x20)
-    testEnemiesDrops(segment, "@Pyramid - Enemies", "Entrance Orbs for DS Gate", 0x7e0a53, 0x40)
-    testEnemiesDrops(segment, "@Jeweler's Mansion - Enemies", "Enemy for East Gate", 0x7e0a53, 0x80)
-    testEnemiesDrops(segment, "@Jeweler's Mansion - Enemies", "Enemy for West Gate", 0x7e0a54, 0x01)
+	-- Full location autotracking (112 regular locations), generated by
+	-- tools/emotracker_orb_logic/generate_full_autotrack.py from switch_map.py
+	-- Angel Village - Items
+	updateTrackerLocationOpenedChests(segment, "@Angel Village - Items", "Fountain", 0x7e0a50, 0x40)  -- AnglDanceHallItem
+	-- Ankor Wat - Items
+	updateTrackerLocationOpenedChests(segment, "@Ankor Wat - Items", "Dropdown chest", 0x7e0a44, 0x80)  -- WatChest4Item
+	updateTrackerLocationOpenedChests(segment, "@Ankor Wat - Items", "Entrance chest", 0x7e0a44, 0x10)  -- WatChest1Item
+	updateTrackerLocationOpenedChests(segment, "@Ankor Wat - Items", "Entrance side chest", 0x7e0a44, 0x20)  -- WatChest2Item
+	updateTrackerLocationOpenedChests(segment, "@Ankor Wat - Items", "Frenzies chest", 0x7e0a45, 0x01)  -- WatChest5Item
+	updateTrackerLocationOpenedChests(segment, "@Ankor Wat - Items", "Post Earthquaker chest", 0x7e0a44, 0x40)  -- WatChest3Item
+	-- Dao
+	updateTrackerLocationOpenedChests(segment, "@Dao", "Herb red jewel", 0x7e0a51, 0x20)  -- DaoGrassItem
+	-- Diamond Coast - Items
+	updateTrackerLocationOpenedChests(segment, "@Diamond Coast - Items", "Outside pot", 0x7e0a50, 0x10)  -- DiamondCoastJarItem
+	updateTrackerLocationOpenedChests(segment, "@Diamond Mine - Items", "Entrance chest", 0x7e0a41, 0x02)  -- MineChestItem
+	-- Edward's Prison - Items
+	updateTrackerLocationOpenedChests(segment, "@Edward's Prison - Items", "Barrel Room", 0x7e0a50, 0x04)  -- EDEndBarrelsItem
+	updateTrackerLocationOpenedChests(segment, "@Edward's Prison - Items", "Drop-down door chest", 0x7e0a40, 0x04)  -- EDSmallRoomChestItem
+	updateTrackerLocationOpenedChests(segment, "@Edward's Prison - Items", "Skeleton Chest", 0x7e0a40, 0x08)  -- EDEndChestItem
+	updateTrackerLocationOpenedChests(segment, "@Edward's Prison - Items", "Spike chest", 0x7e0a40, 0x02)  -- EDSpikeChestItem
+	updateTrackerLocationOpenedChests(segment, "@Euro", "Secret shrine barrel", 0x7e0a51, 0x08)  -- EuroSlaveRoomBarrelItem
+	updateTrackerLocationOpenedChests(segment, "@Euro", "Side alley", 0x7e0a51, 0x04)  -- EuroAlleyItem
+	-- Freejia - Items
+	updateTrackerLocationOpenedChests(segment, "@Freejia - Items", "Hotel room pot", 0x7e0a50, 0x20)  -- FrejHotelItem
+	updateTrackerLocationOpenedChests(segment, "@Great Wall - Items", "Fall Down chest", 0x7e0a43, 0x20)  -- GtWlChest1Item
+	updateTrackerLocationOpenedChests(segment, "@Great Wall - Items", "Ramp chest", 0x7e0a43, 0x40)  -- GtWlChest2Item
+	-- Incan Ruins - Items
+	updateTrackerLocationOpenedChests(segment, "@Incan Ruins - Items", "Entrance", 0x7e0a40, 0x10)  -- IncaDiamondBlockChestItem
+	updateTrackerLocationOpenedChests(segment, "@Incan Ruins - Items", "River chest", 0x7e0a40, 0x40)  -- IncaMazeChestItem
+	updateTrackerLocationOpenedChests(segment, "@Incan Ruins - Items", "Scuttlebugs chest", 0x7e0a40, 0x80)  -- IncaWormChestItem
+	updateTrackerLocationOpenedChests(segment, "@Incan Ruins - Items", "Statues chest", 0x7e0a40, 0x20)  -- IncaStatueChestItem
+	updateTrackerLocationOpenedChests(segment, "@Itoryville - Items", "City", 0x7e0a50, 0x08)  -- ItoryLogsItem
+	-- Jeweler's Mansion
+	updateTrackerLocationOpenedChests(segment, "@Jeweler's Mansion", "Mansion", 0x7e0a45, 0x20)  -- MansionChestItem
+	-- Mt. Temple - Items
+	updateTrackerLocationOpenedChests(segment, "@Mt. Temple - Items", "Long walk chest", 0x7e0a43, 0x80)  -- KressChest1Item
+	updateTrackerLocationOpenedChests(segment, "@Mt. Temple - Items", "Mushrooms chest", 0x7e0a44, 0x02)  -- KressChest3Item
+	updateTrackerLocationOpenedChests(segment, "@Mt. Temple - Items", "Small mushroom chest", 0x7e0a44, 0x01)  -- KressChest2Item
+	updateTrackerLocationOpenedChests(segment, "@Mt. Temple - Items", "Spider room chest", 0x7e0a44, 0x04)  -- KressChest4Item
+	updateTrackerLocationOpenedChests(segment, "@Mt. Temple - Items", "Teapot chest", 0x7e0a44, 0x08)  -- KressChest5Item
+	-- Mu - Items
+	updateTrackerLocationOpenedChests(segment, "@Mu - Items", "Cyclops chest", 0x7e0a42, 0x80)  -- MuRamaChestEItem
+	updateTrackerLocationOpenedChests(segment, "@Mu - Items", "Entrance chest", 0x7e0a42, 0x40)  -- MuHopeRoomChestItem
+	updateTrackerLocationOpenedChests(segment, "@Mu - Items", "First empty chest", 0x7e0a45, 0x40)  -- MuEmptyChest1Item
+	updateTrackerLocationOpenedChests(segment, "@Mu - Items", "Second empty chest", 0x7e0a43, 0x01)  -- MuEmptyChest2Item
+	updateTrackerLocationOpenedChests(segment, "@Mu - Items", "Slipper chest", 0x7e0a42, 0x20)  -- MuRamaChestNItem
+	updateTrackerLocationOpenedChests(segment, "@Natives' Village", "Statue house pot", 0x7e0a51, 0x10)  -- NativesPotItem
+	-- Pyramid
+	updateTrackerLocationOpenedChests(segment, "@Pyramid", "Entrance", 0x7e0a51, 0x40)  -- PyramidFoyerItem
+	updateTrackerLocationOpenedChests(segment, "@Pyramid", "Room 2 chest", 0x7e0a45, 0x02)  -- PyramidRoom2ChestItem
+	updateTrackerLocationOpenedChests(segment, "@Pyramid", "Room 3 chest", 0x7e0a45, 0x08)  -- PyramidRoom3ChestItem
+	updateTrackerLocationOpenedChests(segment, "@Pyramid", "Room 4 chest", 0x7e0a45, 0x10)  -- PyramidRoom4ChestItem
+	updateTrackerLocationOpenedChests(segment, "@Pyramid", "Room 5 chest", 0x7e0a45, 0x04)  -- PyramidRoom5ChestItem
+	-- Seaside Palace - Items
+	updateTrackerLocationOpenedChests(segment, "@Seaside Palace - Items", "Bottom screen chest", 0x7e0a42, 0x10)  -- SeaPalBotChestItem
+	updateTrackerLocationOpenedChests(segment, "@Seaside Palace - Items", "Kara room chest", 0x7e0a42, 0x04)  -- SeaPalSideChestItem
+	updateTrackerLocationOpenedChests(segment, "@Seaside Palace - Items", "Top screen chest", 0x7e0a42, 0x08)  -- SeaPalTopChestItem
+	-- Sky Garden - Items
+	updateTrackerLocationOpenedChests(segment, "@Sky Garden - Items", "East - Armor chest", 0x7e0a41, 0x08)  -- SGNEWestChestItem
+	updateTrackerLocationOpenedChests(segment, "@Sky Garden - Items", "East - Cyber chest", 0x7e0a41, 0x10)  -- SGNENorthChestItem
+	updateTrackerLocationOpenedChests(segment, "@Sky Garden - Items", "East - Entrance chest", 0x7e0a41, 0x04)  -- SGNEStatueChestItem
+	updateTrackerLocationOpenedChests(segment, "@Sky Garden - Items", "South East chest", 0x7e0a41, 0x20)  -- SGSEChestItem
+	updateTrackerLocationOpenedChests(segment, "@Sky Garden - Items", "South West - Below chest", 0x7e0a41, 0x80)  -- SGSWBotChestItem
+	updateTrackerLocationOpenedChests(segment, "@Sky Garden - Items", "South West - Top chest", 0x7e0a41, 0x40)  -- SGSWTopChestItem
+	updateTrackerLocationOpenedChests(segment, "@Sky Garden - Items", "West - Armor chest", 0x7e0a42, 0x02)  -- SGNWBotChestItem
+	updateTrackerLocationOpenedChests(segment, "@Sky Garden - Items", "West - Top chest", 0x7e0a42, 0x01)  -- SGNWTopChestItem
+	updateTrackerLocationOpenedChests(segment, "@South Cape - Items", "Lance House Red Jewel", 0x7e0a50, 0x01)  -- CapeLancesHouseItem
+	updateTrackerLocationOpenedChests(segment, "@South Cape - Items", "School Red Jewel", 0x7e0a50, 0x02)  -- CapeTowerItem
+	-- Watermia - Items
+	updateTrackerLocationOpenedChests(segment, "@Watermia - Items", "Desert pot", 0x7e0a51, 0x02)  -- WtrmDesertJarItem
+	updateTrackerLocationOpenedChests(segment, "@Watermia - Items", "South west pot", 0x7e0a51, 0x01)  -- WtrmWestJarItem
+	-- Wind Tunnel - Items
+	updateTrackerLocationOpenedChests(segment, "@Wind Tunnel - Items", "Draco Slider chest", 0x7e0a43, 0x02)  -- AnglSliderChestItem
+	updateTrackerLocationOpenedChests(segment, "@Wind Tunnel - Items", "Ishtar's puzzle chest 1", 0x7e0a43, 0x08)  -- AnglPuzzleChest1Item
+	updateTrackerLocationOpenedChests(segment, "@Wind Tunnel - Items", "Ishtar's puzzle chest 2", 0x7e0a43, 0x10)  -- AnglPuzzleChest2Item
+	updateTrackerLocationOpenedChests(segment, "@Wind Tunnel - Items", "Ishtar's reward", 0x7e0a43, 0x04)  -- AnglIshtarWinChestItem
+	updateTrackerLocationOpenedChests(segment, "@Wind Tunnel - Items", "Ishtar's room pot", 0x7e0a50, 0x80)  -- AnglIshtarSidePotItem
+	updateTrackerLocationOpenedChestsMulti(segment, "@Babel - Items", "Entrance", 2, {0x7e0a51, 0x80, 0x7e0a1b, 0x10})  -- BabelPillowItem, BabelForceFieldItem
+
+
+    updateTrackerLocationOpenedChests(segment, "@Underground Tunnel - Enemies", "Worm for East Skeleton Cage", 0x7e0a45, 0x80)
+    updateTrackerLocationOpenedChests(segment, "@Underground Tunnel - Enemies", "Worm for East Door", 0x7e0a46, 0x01)
+    updateTrackerLocationOpenedChests(segment, "@Underground Tunnel - Enemies", "Worm for South Door", 0x7e0a46, 0x02)
+    updateTrackerLocationOpenedChests(segment, "@Underground Tunnel - Enemies", "Bat for West Door", 0x7e0a46, 0x04)
+    updateTrackerLocationOpenedChests(segment, "@Underground Tunnel - Enemies", "Worm for Appearing Dark Space", 0x7e0a46, 0x08)
+    updateTrackerLocationOpenedChests(segment, "@Underground Tunnel - Enemies", "Red Skeleton 1", 0x7e0a46, 0x10)
+    updateTrackerLocationOpenedChests(segment, "@Underground Tunnel - Enemies", "Red Skeleton 2", 0x7e0a46, 0x20)
+    updateTrackerLocationOpenedChests(segment, "@Incan Ruins - Enemies", "4-Way for West Ladder", 0x7e0a46, 0x40)
+    updateTrackerLocationOpenedChests(segment, "@Incan Ruins - Enemies", "4-Way for SE Ladder", 0x7e0a46, 0x80)
+    updateTrackerLocationOpenedChests(segment, "@Incan Ruins - Enemies", "4-Way for NE Ladder", 0x7e0a47, 0x01)
+    updateTrackerLocationOpenedChests(segment, "@Incan Ruins - Enemies", "Whirligig for N/S Ramp", 0x7e0a47, 0x02)
+    updateTrackerLocationOpenedChests(segment, "@Incan Ruins - Enemies", "Whirligig for E/W Ramp", 0x7e0a47, 0x04)
+    updateTrackerLocationOpenedChests(segment, "@Incan Ruins - Enemies", "4-Way West of Diamond Block Room", 0x7e0a47, 0x08)
+    updateTrackerLocationOpenedChests(segment, "@Incan Ruins - Enemies", "4-Way Before Singing Statue", 0x7e0a47, 0x10)
+    updateTrackerLocationOpenedChests(segment, "@Diamond Mine - Enemies", "Lizard for Tunnel Middle Fence", 0x7e0a47, 0x20)
+    updateTrackerLocationOpenedChests(segment, "@Diamond Mine - Enemies", "Eye for Tunnel South Fence", 0x7e0a47, 0x80)
+    updateTrackerLocationOpenedChests(segment, "@Diamond Mine - Enemies", "Eye for Tunnel North Fence", 0x7e0a47, 0x40)
+    updateTrackerLocationOpenedChests(segment, "@Diamond Mine - Enemies", "Worm for Big Room Cage", 0x7e0a48, 0x01)
+    updateTrackerLocationOpenedChests(segment, "@Diamond Mine - Enemies", "Worm for Appearing Dark Space", 0x7e0a48, 0x02)
+    updateTrackerLocationOpenedChests(segment, "@Diamond Mine - Enemies", "Worm for Friar Ramp Fence", 0x7e0a48, 0x04)
+    updateTrackerLocationOpenedChests(segment, "@Sky Garden - Enemies", "(SE) Top Robot for Center Barrier", 0x7e0a48, 0x08)
+    updateTrackerLocationOpenedChests(segment, "@Sky Garden - Enemies", "(SE) Bottom Robot for Chest", 0x7e0a48, 0x10)
+    updateTrackerLocationOpenedChests(segment, "@Sky Garden - Enemies", "(SW) Top Robot for Peg Gate", 0x7e0a48, 0x40)
+    updateTrackerLocationOpenedChests(segment, "@Sky Garden - Enemies", "(SW) Top Robot for Robot Ramp", 0x7e0a48, 0x20)
+    updateTrackerLocationOpenedChests(segment, "@Sky Garden - Enemies", "(SW) Top Worm for West Gate", 0x7e0a48, 0x80)
+    updateTrackerLocationOpenedChests(segment, "@Sky Garden - Enemies", "(SW) Bot Robot for Fire Cages", 0x7e0a52, 0x01)
+    updateTrackerLocationOpenedChests(segment, "@Mu - Enemies", "Entrance Golem for Gate", 0x7e0a52, 0x02)
+    updateTrackerLocationOpenedChests(segment, "@Mu - Enemies", "NE Droplet for Rock 1", 0x7e0a52, 0x04)
+    updateTrackerLocationOpenedChests(segment, "@Mu - Enemies", "NE Droplet for Rock 2", 0x7e0a52, 0x08)
+    updateTrackerLocationOpenedChests(segment, "@Mu - Enemies", "West Slime for Slime Cages", 0x7e0a52, 0x10)
+    updateTrackerLocationOpenedChests(segment, "@Mu - Enemies", "SE Golem for East-facing Head", 0x7e0a52, 0x20)
+    updateTrackerLocationOpenedChests(segment, "@Mu - Enemies", "SE Golem for South-facing Head", 0x7e0a52, 0x40)
+    updateTrackerLocationOpenedChests(segment, "@Great Wall - Enemies", "Archer for Friar Gate", 0x7e0a52, 0x80)
+    updateTrackerLocationOpenedChests(segment, "@Mt. Temple - Enemies", "Skull for Drops Chest 1 Shortcut", 0x7e0a53, 0x02)
+    updateTrackerLocationOpenedChests(segment, "@Ankor Wat - Enemies", "Scarab for Outer South Stair", 0x7e0a53, 0x04)
+    updateTrackerLocationOpenedChests(segment, "@Ankor Wat - Enemies", "Scarab for Outer East Slider Hole", 0x7e0a53, 0x08)
+    updateTrackerLocationOpenedChests(segment, "@Ankor Wat - Enemies", "Skull for Inner East DS Hall", 0x7e0a53, 0x20)
+    updateTrackerLocationOpenedChests(segment, "@Pyramid - Enemies", "Entrance Orbs for DS Gate", 0x7e0a53, 0x40)
+    updateTrackerLocationOpenedChests(segment, "@Jeweler's Mansion - Enemies", "Enemy for East Gate", 0x7e0a53, 0x80)
+    updateTrackerLocationOpenedChests(segment, "@Jeweler's Mansion - Enemies", "Enemy for West Gate", 0x7e0a54, 0x01)
 end
 
 --[[
@@ -1316,8 +1528,70 @@ function watchSwitchesFromMemorySegment(segment)
         Test autotracking locations
     --]]
 
-    updateTrackerLocationOpenedChests(segment, "@South Cape - Items", "Lola's Melody", 0x7e0a06 , 0x20)
-    updateTrackerLocationOpenedChests(segment, "@South Cape - Items", "Fisherman Red Jewel", 0x7e0a1a , 0x80)
+    -- (School/Lance/Fisherman RJ and Lola's Melody now covered by the
+    -- full location autotracking block in watchChestSwitchesFromMemorySegment)
+
+	updateTrackerLocationOpenedChests(segment, "@Ankor Wat - Items", "Inner Garden", 0x7e0a17, 0x04)  -- WatGlassesItem
+	updateTrackerLocationOpenedChests(segment, "@Ankor Wat - Items", "Spirit", 0x7e0a17, 0x40)  -- WatSpiritItem
+	updateTrackerLocationOpenedChests(segment, "@Dao", "Snake game", 0x7e0a1c, 0x80)  -- DaoSnakeGameItem
+	-- Diamond Mine - Items
+	updateTrackerLocationOpenedChests(segment, "@Diamond Mine - Items", "Alone Miner", 0x7e0a14, 0x08)  -- MineRampSlaveItem
+	updateTrackerLocationOpenedChests(segment, "@Diamond Mine - Items", "Bottom Miner", 0x7e0a14, 0x04)  -- MineCombatSlaveItem
+	updateTrackerLocationOpenedChests(segment, "@Diamond Mine - Items", "Buried Miner", 0x7e0a1b, 0x02)  -- MineWallSlaveItem
+	updateTrackerLocationOpenedChests(segment, "@Diamond Mine - Items", "Morgue", 0x7e0a0b, 0x20)  -- MineMorgueItem
+	updateTrackerLocationOpenedChests(segment, "@Diamond Mine - Items", "Samlet", 0x7e0a0b, 0x40)  -- MineSamItem
+	-- Edward's Castle - Items
+	updateTrackerLocationOpenedChests(segment, "@Edward's Castle - Items", "Hidden Soldier", 0x7e0a1b, 0x01)  -- ECHiddenGuardItem
+	updateTrackerLocationOpenedChests(segment, "@Edward's Castle - Items", "Open Barrel", 0x7e0a08, 0x40)  -- ECBasementItem
+	updateTrackerLocationOpenedChests(segment, "@Edward's Prison - Items", "Hamlet", 0x7e0a04, 0x08)  -- EDHamletItem
+	-- Euro
+	updateTrackerLocationOpenedChests(segment, "@Euro", "Ann", 0x7e0a1c, 0x20)  -- EuroAnnItem
+	updateTrackerLocationOpenedChests(segment, "@Euro", "Apple vendor", 0x7e0a13, 0x04)  -- EuroAppleVendorItem
+	updateTrackerLocationOpenedChests(segment, "@Euro", "Hidden house", 0x7e0a14, 0x40)  -- EuroHiddenHouseItem
+	updateTrackerLocationOpenedChests(segment, "@Euro", "Shop 1", 0x7e0a1e, 0x01)  -- EuroShop1Item
+	updateTrackerLocationOpenedChests(segment, "@Euro", "Shop 2", 0x7e0a1e, 0x02)  -- EuroShop2Item
+	updateTrackerLocationOpenedChests(segment, "@Freejia - Items", "North cloaked man", 0x7e0a0b, 0x04)  -- FrejSnitchItem
+	updateTrackerLocationOpenedChests(segment, "@Freejia - Items", "Southeast cloaked man", 0x7e0a1c, 0x02)  -- FrejEastSlaverItem
+	updateTrackerLocationOpenedChests(segment, "@Freejia - Items", "Trash can 1", 0x7e0a0a, 0x10)  -- FrejBin1Item
+	updateTrackerLocationOpenedChests(segment, "@Freejia - Items", "Trash can 2", 0x7e0a0a, 0x08)  -- FrejBin2Item
+	-- Gold Ship - Items
+	updateTrackerLocationOpenedChests(segment, "@Gold Ship - Items", "Ship", 0x7e0a1c, 0x01)  -- IncaGoldShipItem
+	-- Great Wall - Items
+	updateTrackerLocationOpenedChests(segment, "@Great Wall - Items", "Entrance pearl", 0x7e0a13, 0x01)  -- GtWlNecklace1Item
+	updateTrackerLocationOpenedChests(segment, "@Great Wall - Items", "Fall Down pearl", 0x7e0a13, 0x02)  -- GtWlNecklace2Item
+	updateTrackerLocationOpenedChests(segment, "@Incan Ruins - Items", "Singing Statue", 0x7e0a06, 0x04)  -- IncaCliffItem
+	-- Itoryville - Items
+	updateTrackerLocationOpenedChests(segment, "@Itoryville - Items", "Cave", 0x7e0a05, 0x20)  -- ItoryCaveItem
+	-- Jeweler
+	updateTrackerLocationOpenedChests(segment, "@Jeweler", "Gift 1", 0x7e0a1d, 0x02)  -- Jeweler1Item
+	updateTrackerLocationOpenedChests(segment, "@Jeweler", "Gift 2", 0x7e0a1d, 0x04)  -- Jeweler2Item
+	updateTrackerLocationOpenedChests(segment, "@Jeweler", "Gift 3", 0x7e0a1d, 0x08)  -- Jeweler3Item
+	updateTrackerLocationOpenedChests(segment, "@Jeweler", "Gift 4", 0x7e0a1d, 0x10)  -- Jeweler4Item
+	updateTrackerLocationOpenedChests(segment, "@Jeweler", "Gift 5", 0x7e0a1d, 0x20)  -- Jeweler5Item
+	updateTrackerLocationOpenedChests(segment, "@Jeweler", "Gift 6", 0x7e0a1d, 0x40)  -- Jeweler6Item
+	-- Moon Tribe - Items
+	updateTrackerLocationOpenedChests(segment, "@Moon Tribe - Items", "Trial", 0x7e0a09, 0x01)  -- MoonTribeCaveItem
+	updateTrackerLocationOpenedChests(segment, "@Mu - Items", "Statue of Hope 1", 0x7e0a0f, 0x02)  -- MuHopeStatue1Item
+	updateTrackerLocationOpenedChests(segment, "@Mu - Items", "Statue of Hope 2", 0x7e0a0f, 0x80)  -- MuHopeStatue2Item
+	-- Natives' Village
+	updateTrackerLocationOpenedChests(segment, "@Natives' Village", "Freed statue", 0x7e0a1c, 0x40)  -- NativesGirlItem
+	updateTrackerLocationOpenedChests(segment, "@Pyramid", "Gaia", 0x7e0a17, 0x20)  -- PyramidGaiaItem
+	-- Pyramid - Hieroglyphs
+	updateTrackerLocationOpenedChests(segment, "@Pyramid - Hieroglyphs", "Hieroglyph 1", 0x7e0a18, 0x04)  -- PyramidHiero1Item
+	updateTrackerLocationOpenedChests(segment, "@Pyramid - Hieroglyphs", "Hieroglyph 2", 0x7e0a18, 0x08)  -- PyramidHiero2Item
+	updateTrackerLocationOpenedChests(segment, "@Pyramid - Hieroglyphs", "Hieroglyph 3", 0x7e0a18, 0x10)  -- PyramidHiero3Item
+	updateTrackerLocationOpenedChests(segment, "@Pyramid - Hieroglyphs", "Hieroglyph 4", 0x7e0a18, 0x20)  -- PyramidHiero4Item
+	updateTrackerLocationOpenedChests(segment, "@Pyramid - Hieroglyphs", "Hieroglyph 5", 0x7e0a18, 0x40)  -- PyramidHiero5Item
+	updateTrackerLocationOpenedChests(segment, "@Pyramid - Hieroglyphs", "Hieroglyph 6", 0x7e0a18, 0x80)  -- PyramidHiero6Item
+	updateTrackerLocationOpenedChests(segment, "@Seaside Palace - Items", "Coffin", 0x7e0a02, 0x08)  -- SeaPalCoffinItem
+	updateTrackerLocationOpenedChests(segment, "@Seaside Palace - Items", "Purified Palace", 0x7e0a10, 0x20)  -- SeaPalBuffyItem
+	-- South Cape - Items
+	updateTrackerLocationOpenedChests(segment, "@South Cape - Items", "Fisherman Red Jewel", 0x7e0a1a, 0x80)  -- CapeFisherItem
+	updateTrackerLocationOpenedChests(segment, "@South Cape - Items", "Lola's Melody", 0x7e0a06, 0x20)  -- CapeLolaItem
+	updateTrackerLocationOpenedChests(segment, "@Watermia - Items", "Lance", 0x7e0a1c, 0x04)  -- WtrmLanceItem
+	updateTrackerLocationOpenedChests(segment, "@Watermia - Items", "Nenuphar man", 0x7e0a12, 0x20)  -- WtrmRussianGlassItem
+	-- Multi-item sections (item_count:2, independent flags)
+	updateTrackerLocationOpenedChestsMulti(segment, "@Dao", "Letter guy", 2, {0x7e0a17, 0x01, 0x7e0a17, 0x01})  -- DaoEntrance1Item, DaoEntrance2Item
 
     if AUTOTRACKER_ENABLE_ITEM_TRACKING then
 		-- Switches list for items used
@@ -1499,6 +1773,8 @@ ScriptHost:AddMemoryWatch("IoG Kara's Paint Data", 0x7e0644, 0x01, watchKaraFrom
 ScriptHost:AddMemoryWatch("IoG Switches Data", 0x7e0a02, 0x2b, watchSwitchesFromMemorySegment)
 ScriptHost:AddMemoryWatch("IoG Switches Data", 0x7e0a40, 0x15, watchChestSwitchesFromMemorySegment)
 ScriptHost:AddMemoryWatch("IoG Switches Data", 0x7e0b34, 0x10, watchSwitchesFromSecondBankSegment)
+-- Orb-rando barrier flags ($0A20-$0A33), outside the other switch watches
+ScriptHost:AddMemoryWatch("IoG Orb Data", 0x7e0a20, 0x14, watchOrbRandoFromMemorySegment)
 ---- Hieroglyphs watchers -----------------------------
 -- Frequency : 2s
 ScriptHost:AddMemoryWatch("IoG Hieroglyphs Data", 0x7e0b28, 0x20, watchHieroglyphsFromMemorySegment, 2000)

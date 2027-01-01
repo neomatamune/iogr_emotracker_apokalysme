@@ -144,7 +144,7 @@
 				"name": "Alone Miner",
 				"clear_as_group": false,
 				"access_rules": [
-					"dark_friar",
+					"orb_DM_6",
 					"spin_dash"
 				],
 				"item_count": 1
@@ -188,16 +188,22 @@
 				"sections": [
 					{
 						"name": "Buried Miner Room",
+						"access_rules": [
+							"orb_DM_5"
+						],
 						"item_count": 1
 					},
 					{
 						"name": "Pre Friar",
+						"access_rules": [
+							"orb_DM_1, orb_DM_2, orb_DM_3"
+						],
 						"item_count": 1
 					},
 					{
 						"name": "Dark Friar",
 						"access_rules": [
-							"$oneWillAbility"
+							"$oneWillAbility, orb_DM_1, orb_DM_2, orb_DM_3"
 						],
 						"item_count": 1
 					}
@@ -282,7 +288,7 @@
 				"name": "South East chest",
 				"clear_as_group": false,
 				"access_rules": [
-					"dark_friar"
+					"orb_SG_1, orb_SG_2"
 				],
 				"item_count": 1
 			},
@@ -290,12 +296,17 @@
 				"name": "South West - Top chest",
 				"clear_as_group": false,
 				"access_rules": [
-					"[$oneWillAbility]"
+					"spin_dash",
+					"$oneWillAbility, orb_SG_3, orb_SG_6",
+					"$oneWillAbility, orb_SG_5, orb_SG_6"
 				],
 				"item_count": 1
 			},
 			{
 				"name": "South West - Below chest",
+				"access_rules": [
+					"orb_SG_3"
+				],
 				"clear_as_group": false,
 				"item_count": 1
 			},
@@ -337,7 +348,9 @@
 					{
 						"name": "South West",
 						"access_rules": [
-							"[dark_friar]"
+							"orb_SG_3",
+							"orb_SG_5",
+							"spin_dash"
 						],
 						"item_count": 1
 					}

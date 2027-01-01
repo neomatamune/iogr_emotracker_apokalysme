@@ -42,18 +42,21 @@ function incanStatues()
 	end
 end
 
--- use $incaDungeon
-function incaDungeon()
-	ability = oneWillAbility()
-	statues = incanStatues()
-	block = Tracker:ProviderCountForCode("diamond_block")
-	wind = Tracker:ProviderCountForCode("melody_wind")
+function incaDungeonTrough()
+	block = Tracker:ProviderCountForCode("diamond_block") > 0
+	entry_ladder = Tracker:ProviderCountForCode("orb_IR_3") > 0
+	first_part = block or entry_ladder
+
 	
-	if ( ability > 0 and statues > 0 and block > 0 and wind > 0 ) then
-		return 1
-	else
-		return 0
-	end
+	ability = oneWillAbility() > 0 
+	jump_1 = Tracker:ProviderCountForCode("orb_IR_5") > 0 
+	jump_2 = Tracker:ProviderCountForCode("orb_IR_4") > 0 
+	final_ladder = Tracker:ProviderCountForCode("orb_IR_2") > 0 
+
+	second_part = (ability and jump_1 and jump_2 ) or final_ladder
+
+	return first_part and second_part
+	
 end
 
 -- use $incaStartDungeon
@@ -67,6 +70,16 @@ function incaStartDungeon()
 		return 0
 	end
 end
+
+-- use $incaDungeon
+function incaDungeon()
+	if ( incaDungeonTrough() and incaStartDungeon() > 0 ) then
+		return 1
+	else
+		return 0
+	end
+end
+
 
 -- use $allMineKeys
 function allMineKeys()

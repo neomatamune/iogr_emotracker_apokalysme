@@ -35,6 +35,20 @@
 			[ "kara_place", "save_kara", "", "mystic_statue_1", "mystic_statue_2", "mystic_statue_3", "mystic_statue_4", "mystic_statue_5", "mystic_statue_6" ]
         ]
     },
+	"shared_orb_grid": {
+        "type": "itemgrid",
+        "h_alignment": "center",
+        "item_margin": "1,2",
+        "rows": [
+			[ "ep_label", "orb_UT_Skeleton_Cage", "orb_UT_First_Worm_Door", "orb_UT_3", "orb_UT_4", "orb_UT_5", "orb_UT_6", "orb_UT_7" ],
+			[ "ir_label", "orb_IR_1", "orb_IR_2", "orb_IR_3", "orb_IR_4", "orb_IR_5", "orb_IR_6", "orb_IR_7" ],
+			[ "DM_label", "orb_DM_1", "orb_DM_2", "orb_DM_3", "orb_DM_4", "orb_DM_5", "orb_DM_6" ],
+			[ "sg_label", "orb_SG_1", "orb_SG_2", "orb_SG_3", "orb_SG_4", "orb_SG_5", "orb_SG_6" ],
+			[ "mu_label", "orb_MU_1", "orb_MU_2", "orb_MU_3", "orb_MU_4", "orb_MU_5", "orb_MU_6" ],
+			[ "gw_label", "orb_GW_1", "mt_label", "orb_MK_1", "py_label", "orb_P_1" ],
+			[ "av_label", "orb_AW_1", "orb_AW_2", "orb_AW_3", "jm_label", "orb_JM_1", "orb_JM_2" ]
+        ]
+    },
     "tracker_capture_item": {
         "type": "container",
         "content": {
@@ -72,6 +86,15 @@
 							"content": {
 								"type": "layout",
 								"key": "shared_hieroglyph_grid"
+							}
+						},
+						{
+							"type": "group",
+							"header": "Orbs",
+							"dock": "top",
+							"content": {
+								"type": "layout",
+								"key": "shared_orb_grid"
 							}
 						},
 						{
@@ -201,6 +224,15 @@
 							"content": {
 								"type": "layout",
 								"key": "shared_hieroglyph_grid"
+							}
+						},
+						{
+							"type": "group",
+							"header": "Orbs",
+							"dock": "top",
+							"content": {
+								"type": "layout",
+								"key": "shared_orb_grid"
 							}
 						},
 						{

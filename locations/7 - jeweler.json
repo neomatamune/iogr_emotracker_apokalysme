@@ -75,12 +75,15 @@
         "sections": [
             {
                 "name": "Mansion",
+                "access_rules": [
+                    "orb_JM_1, orb_JM_2"
+                ],
                 "item_count": 1
             },
 			{
 				"name": "Solid Arm",
 				"access_rules": [
-					"psycho_slide"
+					"psycho_slide, orb_JM_1, orb_JM_2"
 				]
 			}
         ],
