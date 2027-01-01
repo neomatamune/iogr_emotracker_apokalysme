@@ -1,62 +1,203 @@
 {
-    "shared_item_grid": {
-        "type": "itemgrid",
-        "h_alignment": "center",
-        "item_margin": "1,2",
-        "rows": [
-			[ "prison_key", "mine_key_a", "mine_key_b", "elevator_key", "mu_key", "", "herb", "red_jewel" ],
-			[ "melody_lola", "melody_wind", "melody_memory", "", "inca_statue_a", "inca_statue_b", "hope_statue", "rama_statue" ],
-			[ "will", "teapot", "letter_lola", "", "letter_lance", "magic_dust", "aura", "crystal_ring" ],
-			[ "large_roast", "diamond_block", "crystal_ball", "purity_stone", "necklace", "mushroom_drop", "apple", "black_glasses", "gorgon_flower" ]
-        ]
-    },
+	"shared_item_grid": {
+		"type": "itemgrid",
+		"h_alignment": "center",
+		"item_margin": "1,2",
+		"rows": [
+			[
+				"prison_key",
+				"mine_key_a",
+				"mine_key_b",
+				"elevator_key",
+				"mu_key",
+				"",
+				"herb",
+				"red_jewel"
+			],
+			[
+				"melody_lola",
+				"melody_wind",
+				"melody_memory",
+				"",
+				"inca_statue_a",
+				"inca_statue_b",
+				"hope_statue",
+				"rama_statue"
+			],
+			[
+				"will",
+				"teapot",
+				"letter_lola",
+				"",
+				"letter_lance",
+				"magic_dust",
+				"aura",
+				"crystal_ring"
+			],
+			[
+				"large_roast",
+				"diamond_block",
+				"crystal_ball",
+				"purity_stone",
+				"necklace",
+				"mushroom_drop",
+				"apple",
+				"black_glasses",
+				"gorgon_flower"
+			]
+		]
+	},
 	"shared_stat_grid": {
-        "type": "itemgrid",
-        "h_alignment": "center",
-        "item_margin": "1,2",
-        "rows": [
-			[ "psycho_dash", "psycho_slide", "spin_dash", "dark_friar", "aura_barrier", "earthquaker" ],
-            [ "", "hit_points", "", "atk_stat", "", "def_stat", "" ]
-        ]
-    },
+		"type": "itemgrid",
+		"h_alignment": "center",
+		"item_margin": "1,2",
+		"rows": [
+			[
+				"psycho_dash",
+				"psycho_slide",
+				"spin_dash",
+				"dark_friar",
+				"aura_barrier",
+				"earthquaker"
+			],
+			[
+				"",
+				"hit_points",
+				"",
+				"atk_stat",
+				"",
+				"def_stat",
+				""
+			]
+		]
+	},
 	"shared_hieroglyph_grid": {
-        "type": "itemgrid",
-        "h_alignment": "center",
-        "item_margin": "1,2",
-        "rows": [
-			[ "hieroglyph_count", "hieroglyph_a", "hieroglyph_b", "hieroglyph_c", "hieroglyph_d", "hieroglyph_e", "hieroglyph_f", "journal" ]
-        ]
-    },
+		"type": "itemgrid",
+		"h_alignment": "center",
+		"item_margin": "1,2",
+		"rows": [
+			[
+				"hieroglyph_count",
+				"hieroglyph_a",
+				"hieroglyph_b",
+				"hieroglyph_c",
+				"hieroglyph_d",
+				"hieroglyph_e",
+				"hieroglyph_f",
+				"journal"
+			]
+		]
+	},
 	"shared_objective_grid": {
-        "type": "itemgrid",
-        "h_alignment": "center",
-        "item_margin": "1,2",
-        "rows": [
-			[ "kara_place", "save_kara", "", "mystic_statue_1", "mystic_statue_2", "mystic_statue_3", "mystic_statue_4", "mystic_statue_5", "mystic_statue_6" ]
-        ]
-    },
+		"type": "itemgrid",
+		"h_alignment": "center",
+		"item_margin": "1,2",
+		"rows": [
+			[
+				"kara_place",
+				"save_kara",
+				"",
+				"mystic_statue_1",
+				"mystic_statue_2",
+				"mystic_statue_3",
+				"mystic_statue_4",
+				"mystic_statue_5",
+				"mystic_statue_6"
+			]
+		]
+	},
 	"shared_orb_grid": {
-        "type": "itemgrid",
-        "h_alignment": "center",
-        "item_margin": "1,2",
-        "rows": [
-			[ "ut_label", "orb_UT_Skeleton_Cage", "orb_UT_First_Worm_Door", "orb_UT_Second_Worm_Door", "orb_UT_West_Room_Bat_Door", "orb_UT_Hidden_Dark_Space", "orb_UT_Red_Skeleton_Barrier_1", "orb_UT_Red_Skeleton_Barrier_2" ],
-			[ "ir_label", "orb_IR_West_Ladder", "orb_IR_Final_Ladder", "orb_IR_Entrance_Ladder", "orb_IR_Water_Room_Ramp", "orb_IR_East-West_Freedan_Ramp", "orb_IR_Diamond_Block_Stairs", "orb_IR_Singing_Statue_Stairs" ],
-			[ "DM_label", "orb_DM_Tunnel_Middle_Fence", "orb_DM_Tunnel_South_Fence", "orb_DM_Tunnel_North_Fence", "orb_DM_Big_Room_Monster_Cage", "orb_DM_Hidden_Dark_Space", "orb_DM_Ramp_Room_Worm_Fence" ],
-			[ "sg_label", "orb_SG_SE_Topside_Friar_Barrier", "orb_SG_SE_Darkside_Chest_Barrier", "orb_SG_SW_Topside_Cyber_Barrier", "orb_SG_SW_Topside_Cyber_Ledge", "orb_SG_SW_Topside_Worm_Barrier", "orb_SG_SW_Darkside_Fire_Cages" ],
-			[ "mu_label", "orb_MU_Entrance_Room_Barrier", "orb_MU_Northeast_Room_Rock_1", "orb_MU_Northeast_Room_Rock_2", "orb_MU_West_Room_Slime_Cages", "orb_MU_East-Facing_Stone_Head", "orb_MU_South-Facing_Stone_Head" ],
-			[ "gw_label", "orb_GW_Archer_Friar_Barrier", "mt_label", "orb_MK_West_Chest_Shortcut", "py_label", "orb_P_Upper_Dark_Space" ],
-			[ "aw_label", "orb_AW_Entrance_Stairs", "orb_AW_Outer_East_Slider_Hole", "orb_AW_Dark_Space_Corridor", "jm_label", "orb_JM_First_Barrier", "orb_JM_Second_Barrier" ]
-        ]
-    },
-    "tracker_capture_item": {
-        "type": "container",
-        "content": {
-            "type": "layout",
-            "key": "shared_item_grid"
-        }
-    },
-    "tracker_default": {
+		"type": "itemgrid",
+		"h_alignment": "center",
+		"item_margin": "1,2",
+		"rows": [
+			[
+				"ut_label",
+				"orb_UT_Skeleton_Cage",
+				"orb_UT_First_Worm_Door",
+				"orb_UT_Second_Worm_Door",
+				"orb_UT_West_Room_Bat_Door",
+				"orb_UT_Hidden_Dark_Space",
+				"orb_UT_Red_Skeleton_Barrier_1",
+				"orb_UT_Red_Skeleton_Barrier_2",
+				""
+			],
+			[
+				"ir_label",
+				"orb_IR_Diamond_Block_Stairs",
+				"orb_IR_Entrance_Ladder",
+				"orb_IR_West_Ladder",
+				"orb_IR_Final_Ladder",
+				"orb_IR_East-West_Freedan_Ramp",
+				"orb_IR_Singing_Statue_Stairs",
+				"orb_IR_Water_Room_Ramp",
+				""
+			],
+			[
+				"DM_label",
+				"orb_DM_Big_Room_Monster_Cage",
+				"orb_DM_Hidden_Dark_Space",
+				"orb_DM_Tunnel_South_Fence",
+				"orb_DM_Tunnel_Middle_Fence",
+				"orb_DM_Tunnel_North_Fence",
+				"orb_DM_Ramp_Room_Worm_Fence",
+				"",
+				""
+			],
+			[
+				"sg_label",
+				"orb_SG_SE_Topside_Friar_Barrier",
+				"orb_SG_SE_Darkside_Chest_Barrier",
+				"orb_SG_SW_Topside_Cyber_Barrier",
+				"orb_SG_SW_Topside_Cyber_Ledge",
+				"orb_SG_SW_Topside_Worm_Barrier",
+				"orb_SG_SW_Darkside_Fire_Cages",
+				"",
+				""
+			],
+			[
+				"mu_label",
+				"orb_MU_Entrance_Room_Barrier",
+				"orb_MU_Northeast_Room_Rock_1",
+				"orb_MU_Northeast_Room_Rock_2",
+				"orb_MU_West_Room_Slime_Cages",
+				"orb_MU_East-Facing_Stone_Head",
+				"orb_MU_South-Facing_Stone_Head",
+				"",
+				""
+			],
+			[
+				"gw_label",
+				"orb_GW_Archer_Friar_Barrier",
+				"",
+				"mt_label",
+				"orb_MK_West_Chest_Shortcut",
+				"",
+				"py_label",
+				"orb_P_Upper_Dark_Space",
+				""
+			],
+			[
+				"aw_label",
+				"orb_AW_Outer_East_Slider_Hole",
+				"orb_AW_Entrance_Stairs",
+				"orb_AW_Dark_Space_Corridor",
+				"",
+				"jm_label",
+				"orb_JM_First_Barrier",
+				"orb_JM_Second_Barrier",
+				""
+			]
+		]
+	},
+	"tracker_capture_item": {
+		"type": "container",
+		"content": {
+			"type": "layout",
+			"key": "shared_item_grid"
+		}
+	},
+	"tracker_default": {
 		"type": "container",
 		"background": "#212121",
 		"content": {
@@ -134,7 +275,10 @@
 											"h_alignment": "center",
 											"v_alignment": "stretch",
 											"rows": [
-												[ "setting_dark_spaces_off", "setting_hints"]
+												[
+													"setting_dark_spaces_off",
+													"setting_hints"
+												]
 											]
 										},
 										{
@@ -162,7 +306,7 @@
 											"v_alignment": "stretch"
 										}
 									]
-								},
+								}
 							]
 						},
 						{
@@ -193,9 +337,9 @@
 				}
 			]
 		}
-    },
-    "tracker_right_map": {
-        "type": "container",
+	},
+	"tracker_right_map": {
+		"type": "container",
 		"background": "#212121",
 		"content": {
 			"type": "dock",
@@ -272,7 +416,7 @@
 									"type": "item",
 									"item": "setting_mode_completable",
 									"h_alignment": "center",
-									"v_alignment": "stretch",
+									"v_alignment": "stretch"
 								}
 							]
 						},
@@ -286,7 +430,7 @@
 									"type": "item",
 									"item": "setting_open_mode_OFF",
 									"h_alignment": "center",
-									"v_alignment": "stretch",
+									"v_alignment": "stretch"
 								}
 							]
 						},
@@ -300,7 +444,7 @@
 									"type": "item",
 									"item": "default_dark_space_start",
 									"h_alignment": "center",
-									"v_alignment": "stretch",
+									"v_alignment": "stretch"
 								}
 							]
 						},
