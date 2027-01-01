@@ -144,7 +144,7 @@
 				"name": "Alone Miner",
 				"clear_as_group": false,
 				"access_rules": [
-					"orb_DM_6",
+					"orb_DM_Ramp_Room_Worm_Fence",
 					"spin_dash"
 				],
 				"item_count": 1
@@ -189,21 +189,21 @@
 					{
 						"name": "Buried Miner Room",
 						"access_rules": [
-							"orb_DM_5"
+							"orb_DM_Hidden_Dark_Space"
 						],
 						"item_count": 1
 					},
 					{
 						"name": "Pre Friar",
 						"access_rules": [
-							"orb_DM_1, orb_DM_2, orb_DM_3"
+							"orb_DM_Tunnel_Middle_Fence, orb_DM_Tunnel_South_Fence, orb_DM_Tunnel_North_Fence"
 						],
 						"item_count": 1
 					},
 					{
 						"name": "Dark Friar",
 						"access_rules": [
-							"$oneWillAbility, orb_DM_1, orb_DM_2, orb_DM_3"
+							"$oneWillAbility, orb_DM_Tunnel_Middle_Fence, orb_DM_Tunnel_South_Fence, orb_DM_Tunnel_North_Fence"
 						],
 						"item_count": 1
 					}
@@ -288,7 +288,7 @@
 				"name": "South East chest",
 				"clear_as_group": false,
 				"access_rules": [
-					"orb_SG_1, orb_SG_2"
+					"orb_SG_SE_Topside_Friar_Barrier, orb_SG_SE_Darkside_Chest_Barrier"
 				],
 				"item_count": 1
 			},
@@ -297,15 +297,15 @@
 				"clear_as_group": false,
 				"access_rules": [
 					"spin_dash",
-					"$oneWillAbility, orb_SG_3, orb_SG_6",
-					"$oneWillAbility, orb_SG_5, orb_SG_6"
+					"$oneWillAbility, orb_SG_SW_Topside_Cyber_Barrier, orb_SG_SW_Darkside_Fire_Cages",
+					"$oneWillAbility, orb_SG_SW_Topside_Worm_Barrier, orb_SG_SW_Darkside_Fire_Cages"
 				],
 				"item_count": 1
 			},
 			{
 				"name": "South West - Below chest",
 				"access_rules": [
-					"orb_SG_3"
+					"orb_SG_SW_Topside_Cyber_Barrier"
 				],
 				"clear_as_group": false,
 				"item_count": 1
@@ -348,8 +348,8 @@
 					{
 						"name": "South West",
 						"access_rules": [
-							"orb_SG_3",
-							"orb_SG_5",
+							"orb_SG_SW_Topside_Cyber_Barrier",
+							"orb_SG_SW_Topside_Worm_Barrier",
 							"spin_dash"
 						],
 						"item_count": 1

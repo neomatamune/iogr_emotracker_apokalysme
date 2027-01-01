@@ -84,66 +84,66 @@
 				"name": "Gaia",
 				"clear_as_group": false,
 				"access_rules": [
-					"@logic_dungeons/pyramid - out, psycho_slide, orb_P_1",
-					"@logic_dungeons/pyramid - out, spin_dash, orb_P_1",
-					"pyramid_entranceDown_start, psycho_slide, orb_P_1",
-					"pyramid_entranceDown_start, spin_dash, orb_P_1"
+					"@logic_dungeons/pyramid - out, psycho_slide, orb_P_Upper_Dark_Space",
+					"@logic_dungeons/pyramid - out, spin_dash, orb_P_Upper_Dark_Space",
+					"pyramid_entranceDown_start, psycho_slide, orb_P_Upper_Dark_Space",
+					"pyramid_entranceDown_start, spin_dash, orb_P_Upper_Dark_Space"
 				],
 				"item_count": 1
 			},
 			{
 				"name": "Entrance",
 				"access_rules": [
-					"@logic_dungeons/pyramid - out, aura, psycho_slide, orb_P_1",
-					"@logic_dungeons/pyramid - out, aura, spin_dash, orb_P_1",
-					"pyramid_entranceDown_start, aura, psycho_slide, orb_P_1",
-					"pyramid_entranceDown_start, aura, spin_dash, orb_P_1"
+					"@logic_dungeons/pyramid - out, aura, psycho_slide, orb_P_Upper_Dark_Space",
+					"@logic_dungeons/pyramid - out, aura, spin_dash, orb_P_Upper_Dark_Space",
+					"pyramid_entranceDown_start, aura, psycho_slide, orb_P_Upper_Dark_Space",
+					"pyramid_entranceDown_start, aura, spin_dash, orb_P_Upper_Dark_Space"
 				],
 				"item_count": 1
 			},
 			{
 				"name": "Room 2 chest",
 				"access_rules": [
-					"@logic_dungeons/pyramid - out, aura, psycho_slide, orb_P_1",
-					"@logic_dungeons/pyramid - out, aura, spin_dash, orb_P_1",
-					"pyramid_entranceDown_start, aura, psycho_slide, orb_P_1",
-					"pyramid_entranceDown_start, aura, spin_dash, orb_P_1"
+					"@logic_dungeons/pyramid - out, aura, psycho_slide, orb_P_Upper_Dark_Space",
+					"@logic_dungeons/pyramid - out, aura, spin_dash, orb_P_Upper_Dark_Space",
+					"pyramid_entranceDown_start, aura, psycho_slide, orb_P_Upper_Dark_Space",
+					"pyramid_entranceDown_start, aura, spin_dash, orb_P_Upper_Dark_Space"
 				],
 				"item_count": 1
 			},
 			{
 				"name": "Room 3 chest",
 				"access_rules": [
-					"@logic_dungeons/pyramid - out, aura, spin_dash, orb_P_1",
-					"pyramid_entranceDown_start, aura, spin_dash, orb_P_1"
+					"@logic_dungeons/pyramid - out, aura, spin_dash, orb_P_Upper_Dark_Space",
+					"pyramid_entranceDown_start, aura, spin_dash, orb_P_Upper_Dark_Space"
 				],
 				"item_count": 1
 			},
 			{
 				"name": "Room 4 chest",
 				"access_rules": [
-					"@logic_dungeons/pyramid - out, aura, spin_dash, orb_P_1",
-					"pyramid_entranceDown_start, aura, spin_dash, orb_P_1"
+					"@logic_dungeons/pyramid - out, aura, spin_dash, orb_P_Upper_Dark_Space",
+					"pyramid_entranceDown_start, aura, spin_dash, orb_P_Upper_Dark_Space"
 				],
 				"item_count": 1
 			},
 			{
 				"name": "Room 5 chest",
 				"access_rules": [
-					"@logic_dungeons/pyramid - out, aura, psycho_slide, orb_P_1",
-					"@logic_dungeons/pyramid - out, aura, spin_dash, orb_P_1",
-					"pyramid_entranceDown_start, aura, psycho_slide, orb_P_1",
-					"pyramid_entranceDown_start, aura, spin_dash, orb_P_1"
+					"@logic_dungeons/pyramid - out, aura, psycho_slide, orb_P_Upper_Dark_Space",
+					"@logic_dungeons/pyramid - out, aura, spin_dash, orb_P_Upper_Dark_Space",
+					"pyramid_entranceDown_start, aura, psycho_slide, orb_P_Upper_Dark_Space",
+					"pyramid_entranceDown_start, aura, spin_dash, orb_P_Upper_Dark_Space"
 				],
 				"item_count": 1
 			},
 			{
 				"name": "Mummy Queen",
 				"access_rules": [
-					"@logic_dungeons/pyramid - out, aura, hieroglyph_count:6, journal, psycho_slide, orb_P_1",
-					"@logic_dungeons/pyramid - out, aura, hieroglyph_count:6, journal, spin_dash, orb_P_1",
-					"pyramid_entranceDown_start, aura, hieroglyph_count:6, journal, psycho_slide, orb_P_1",
-					"pyramid_entranceDown_start, aura, hieroglyph_count:6, journal, spin_dash, orb_P_1"
+					"@logic_dungeons/pyramid - out, aura, hieroglyph_count:6, journal, psycho_slide, orb_P_Upper_Dark_Space",
+					"@logic_dungeons/pyramid - out, aura, hieroglyph_count:6, journal, spin_dash, orb_P_Upper_Dark_Space",
+					"pyramid_entranceDown_start, aura, hieroglyph_count:6, journal, psycho_slide, orb_P_Upper_Dark_Space",
+					"pyramid_entranceDown_start, aura, hieroglyph_count:6, journal, spin_dash, orb_P_Upper_Dark_Space"
 				],
 				"hosted_item": "mystic_statue_5"
 			}
@@ -163,8 +163,8 @@
 				"name": "Hieroglyph 1",
 				"chest_unopened_img": "images/objectives/H1.png",
 				"access_rules": [
-					"@logic_dungeons/pyramid - out, aura, spin_dash, orb_P_1",
-					"pyramid_entranceDown_start, aura, spin_dash, orb_P_1"
+					"@logic_dungeons/pyramid - out, aura, spin_dash, orb_P_Upper_Dark_Space",
+					"pyramid_entranceDown_start, aura, spin_dash, orb_P_Upper_Dark_Space"
 				],
 				"item_count": 1
 			},
@@ -172,10 +172,10 @@
 				"name": "Hieroglyph 2",
 				"chest_unopened_img": "images/objectives/H2.png",
 				"access_rules": [
-					"@logic_dungeons/pyramid - out, aura, psycho_slide, orb_P_1",
-					"@logic_dungeons/pyramid - out, aura, spin_dash, orb_P_1",
-					"pyramid_entranceDown_start, aura, psycho_slide, orb_P_1",
-					"pyramid_entranceDown_start, aura, spin_dash, orb_P_1"
+					"@logic_dungeons/pyramid - out, aura, psycho_slide, orb_P_Upper_Dark_Space",
+					"@logic_dungeons/pyramid - out, aura, spin_dash, orb_P_Upper_Dark_Space",
+					"pyramid_entranceDown_start, aura, psycho_slide, orb_P_Upper_Dark_Space",
+					"pyramid_entranceDown_start, aura, spin_dash, orb_P_Upper_Dark_Space"
 				],
 				"item_count": 1
 			},
@@ -183,10 +183,10 @@
 				"name": "Hieroglyph 3",
 				"chest_unopened_img": "images/objectives/H3.png",
 				"access_rules": [
-					"@logic_dungeons/pyramid - out, aura, psycho_slide, orb_P_1",
-					"@logic_dungeons/pyramid - out, aura, spin_dash, orb_P_1",
-					"pyramid_entranceDown_start, aura, psycho_slide, orb_P_1",
-					"pyramid_entranceDown_start, aura, spin_dash, orb_P_1"
+					"@logic_dungeons/pyramid - out, aura, psycho_slide, orb_P_Upper_Dark_Space",
+					"@logic_dungeons/pyramid - out, aura, spin_dash, orb_P_Upper_Dark_Space",
+					"pyramid_entranceDown_start, aura, psycho_slide, orb_P_Upper_Dark_Space",
+					"pyramid_entranceDown_start, aura, spin_dash, orb_P_Upper_Dark_Space"
 				],
 				"item_count": 1
 			},
@@ -194,8 +194,8 @@
 				"name": "Hieroglyph 4",
 				"chest_unopened_img": "images/objectives/H4.png",
 				"access_rules": [
-					"@logic_dungeons/pyramid - out, aura, spin_dash, orb_P_1",
-					"pyramid_entranceDown_start, aura, spin_dash, orb_P_1"
+					"@logic_dungeons/pyramid - out, aura, spin_dash, orb_P_Upper_Dark_Space",
+					"pyramid_entranceDown_start, aura, spin_dash, orb_P_Upper_Dark_Space"
 				],
 				"item_count": 1
 			},
@@ -203,10 +203,10 @@
 				"name": "Hieroglyph 5",
 				"chest_unopened_img": "images/objectives/H5.png",
 				"access_rules": [
-					"@logic_dungeons/pyramid - out, aura, psycho_slide, orb_P_1",
-					"@logic_dungeons/pyramid - out, aura, spin_dash, orb_P_1",
-					"pyramid_entranceDown_start, aura, psycho_slide, orb_P_1",
-					"pyramid_entranceDown_start, aura, spin_dash, orb_P_1"
+					"@logic_dungeons/pyramid - out, aura, psycho_slide, orb_P_Upper_Dark_Space",
+					"@logic_dungeons/pyramid - out, aura, spin_dash, orb_P_Upper_Dark_Space",
+					"pyramid_entranceDown_start, aura, psycho_slide, orb_P_Upper_Dark_Space",
+					"pyramid_entranceDown_start, aura, spin_dash, orb_P_Upper_Dark_Space"
 				],
 				"item_count": 1
 			},
@@ -215,10 +215,10 @@
 				"chest_unopened_img": "images/objectives/H6.png",
 				"clear_as_group": false,
 				"access_rules": [
-					"@logic_dungeons/pyramid - out, aura, psycho_slide, orb_P_1",
-					"@logic_dungeons/pyramid - out, aura, spin_dash, orb_P_1",
-					"pyramid_entranceDown_start, aura, psycho_slide, orb_P_1",
-					"pyramid_entranceDown_start, aura, spin_dash, orb_P_1"
+					"@logic_dungeons/pyramid - out, aura, psycho_slide, orb_P_Upper_Dark_Space",
+					"@logic_dungeons/pyramid - out, aura, spin_dash, orb_P_Upper_Dark_Space",
+					"pyramid_entranceDown_start, aura, psycho_slide, orb_P_Upper_Dark_Space",
+					"pyramid_entranceDown_start, aura, spin_dash, orb_P_Upper_Dark_Space"
 				],
 				"item_count": 1
 			}
@@ -240,20 +240,20 @@
 			{
 				"name": "Entrance - Top",
 				"access_rules": [
-					"@logic_dungeons/pyramid - out, psycho_slide, orb_P_1",
-					"@logic_dungeons/pyramid - out, spin_dash, orb_P_1",
-					"pyramid_entranceDown_start, psycho_slide, orb_P_1",
-					"pyramid_entranceDown_start, spin_dash, orb_P_1"
+					"@logic_dungeons/pyramid - out, psycho_slide, orb_P_Upper_Dark_Space",
+					"@logic_dungeons/pyramid - out, spin_dash, orb_P_Upper_Dark_Space",
+					"pyramid_entranceDown_start, psycho_slide, orb_P_Upper_Dark_Space",
+					"pyramid_entranceDown_start, spin_dash, orb_P_Upper_Dark_Space"
 				],
 				"item_count": 1
 			},
 			{
 				"name": "Entrance - Bottom",
 				"access_rules": [
-					"@logic_dungeons/pyramid - out, aura, psycho_slide, orb_P_1",
-					"@logic_dungeons/pyramid - out, aura, spin_dash, orb_P_1",
-					"pyramid_entranceDown_start, aura, psycho_slide, orb_P_1",
-					"pyramid_entranceDown_start, aura, spin_dash, orb_P_1"
+					"@logic_dungeons/pyramid - out, aura, psycho_slide, orb_P_Upper_Dark_Space",
+					"@logic_dungeons/pyramid - out, aura, spin_dash, orb_P_Upper_Dark_Space",
+					"pyramid_entranceDown_start, aura, psycho_slide, orb_P_Upper_Dark_Space",
+					"pyramid_entranceDown_start, aura, spin_dash, orb_P_Upper_Dark_Space"
 				],
 				"item_count": 1
 			}

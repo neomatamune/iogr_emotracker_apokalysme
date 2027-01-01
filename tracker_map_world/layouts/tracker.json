@@ -40,13 +40,13 @@
         "h_alignment": "center",
         "item_margin": "1,2",
         "rows": [
-			[ "ep_label", "orb_UT_Skeleton_Cage", "orb_UT_First_Worm_Door", "orb_UT_3", "orb_UT_4", "orb_UT_5", "orb_UT_6", "orb_UT_7" ],
-			[ "ir_label", "orb_IR_1", "orb_IR_2", "orb_IR_3", "orb_IR_4", "orb_IR_5", "orb_IR_6", "orb_IR_7" ],
-			[ "DM_label", "orb_DM_1", "orb_DM_2", "orb_DM_3", "orb_DM_4", "orb_DM_5", "orb_DM_6" ],
-			[ "sg_label", "orb_SG_1", "orb_SG_2", "orb_SG_3", "orb_SG_4", "orb_SG_5", "orb_SG_6" ],
-			[ "mu_label", "orb_MU_1", "orb_MU_2", "orb_MU_3", "orb_MU_4", "orb_MU_5", "orb_MU_6" ],
-			[ "gw_label", "orb_GW_1", "mt_label", "orb_MK_1", "py_label", "orb_P_1" ],
-			[ "av_label", "orb_AW_1", "orb_AW_2", "orb_AW_3", "jm_label", "orb_JM_1", "orb_JM_2" ]
+			[ "ep_label", "orb_UT_Skeleton_Cage", "orb_UT_First_Worm_Door", "orb_UT_Second_Worm_Door", "orb_UT_West_Room_Bat_Door", "orb_UT_Hidden_Dark_Space", "orb_UT_Red_Skeleton_Barrier_1", "orb_UT_Red_Skeleton_Barrier_2" ],
+			[ "ir_label", "orb_IR_West_Ladder", "orb_IR_Final_Ladder", "orb_IR_Entrance_Ladder", "orb_IR_Water_Room_Ramp", "orb_IR_East-West_Freedan_Ramp", "orb_IR_Diamond_Block_Stairs", "orb_IR_Singing_Statue_Stairs" ],
+			[ "DM_label", "orb_DM_Tunnel_Middle_Fence", "orb_DM_Tunnel_South_Fence", "orb_DM_Tunnel_North_Fence", "orb_DM_Big_Room_Monster_Cage", "orb_DM_Hidden_Dark_Space", "orb_DM_Ramp_Room_Worm_Fence" ],
+			[ "sg_label", "orb_SG_SE_Topside_Friar_Barrier", "orb_SG_SE_Darkside_Chest_Barrier", "orb_SG_SW_Topside_Cyber_Barrier", "orb_SG_SW_Topside_Cyber_Ledge", "orb_SG_SW_Topside_Worm_Barrier", "orb_SG_SW_Darkside_Fire_Cages" ],
+			[ "mu_label", "orb_MU_Entrance_Room_Barrier", "orb_MU_Northeast_Room_Rock_1", "orb_MU_Northeast_Room_Rock_2", "orb_MU_West_Room_Slime_Cages", "orb_MU_East-Facing_Stone_Head", "orb_MU_South-Facing_Stone_Head" ],
+			[ "gw_label", "orb_GW_Archer_Friar_Barrier", "mt_label", "orb_MK_West_Chest_Shortcut", "py_label", "orb_P_Upper_Dark_Space" ],
+			[ "av_label", "orb_AW_Entrance_Stairs", "orb_AW_Outer_East_Slider_Hole", "orb_AW_Dark_Space_Corridor", "jm_label", "orb_JM_First_Barrier", "orb_JM_Second_Barrier" ]
         ]
     },
     "tracker_capture_item": {

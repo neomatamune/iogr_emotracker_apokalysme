@@ -44,14 +44,14 @@ end
 
 function incaDungeonTrough()
 	block = Tracker:ProviderCountForCode("diamond_block") > 0
-	entry_ladder = Tracker:ProviderCountForCode("orb_IR_3") > 0
+	entry_ladder = Tracker:ProviderCountForCode("orb_IR_Entrance_Ladder") > 0
 	first_part = block or entry_ladder
 
 	
 	ability = oneWillAbility() > 0 
-	jump_1 = Tracker:ProviderCountForCode("orb_IR_5") > 0 
-	jump_2 = Tracker:ProviderCountForCode("orb_IR_4") > 0 
-	final_ladder = Tracker:ProviderCountForCode("orb_IR_2") > 0 
+	jump_1 = Tracker:ProviderCountForCode("orb_IR_East-West_Freedan_Ramp") > 0 
+	jump_2 = Tracker:ProviderCountForCode("orb_IR_Water_Room_Ramp") > 0 
+	final_ladder = Tracker:ProviderCountForCode("orb_IR_Final_Ladder") > 0 
 
 	second_part = (ability and jump_1 and jump_2 ) or final_ladder
 

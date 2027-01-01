@@ -279,9 +279,9 @@
 				"name": "Entrance side chest",
 				"clear_as_group": false,
 				"access_rules": [
-					"@logic_dungeons/ankor - out, psycho_slide, spin_dash, orb_AW_2",
-					"ankorWat_gardenEntrance_start, psycho_slide, spin_dash, orb_AW_2",
-					"ankorWat_mainHall_start, psycho_slide, spin_dash, orb_AW_2"
+					"@logic_dungeons/ankor - out, psycho_slide, spin_dash, orb_AW_Outer_East_Slider_Hole",
+					"ankorWat_gardenEntrance_start, psycho_slide, spin_dash, orb_AW_Outer_East_Slider_Hole",
+					"ankorWat_mainHall_start, psycho_slide, spin_dash, orb_AW_Outer_East_Slider_Hole"
 				],
 				"item_count": 1
 			},
@@ -289,18 +289,18 @@
 				"name": "Post Earthquaker chest",
 				"clear_as_group": false,
 				"access_rules": [
-					"@logic_dungeons/ankor - out, earthquaker, orb_AW_1",
-					"@logic_dungeons/ankor - out, powerful_friar, orb_AW_1",
-					"@logic_dungeons/ankor - out, earthquaker, psycho_slide, spin_dash, orb_AW_2",
-					"@logic_dungeons/ankor - out, powerful_friar, psycho_slide, spin_dash, orb_AW_2",
-					"ankorWat_gardenEntrance_start, earthquaker, orb_AW_1",
-					"ankorWat_gardenEntrance_start, powerful_friar, orb_AW_1",
-					"ankorWat_gardenEntrance_start, earthquaker, psycho_slide, spin_dash, orb_AW_2",
-					"ankorWat_gardenEntrance_start, powerful_friar, psycho_slide, spin_dash, orb_AW_2",
-					"ankorWat_mainHall_start, earthquaker, orb_AW_1",
-					"ankorWat_mainHall_start, powerful_friar, orb_AW_1",
-					"ankorWat_mainHall_start, earthquaker, psycho_slide, spin_dash, orb_AW_2",
-					"ankorWat_mainHall_start, powerful_friar, psycho_slide, spin_dash, orb_AW_2"
+					"@logic_dungeons/ankor - out, earthquaker, orb_AW_Entrance_Stairs",
+					"@logic_dungeons/ankor - out, powerful_friar, orb_AW_Entrance_Stairs",
+					"@logic_dungeons/ankor - out, earthquaker, psycho_slide, spin_dash, orb_AW_Outer_East_Slider_Hole",
+					"@logic_dungeons/ankor - out, powerful_friar, psycho_slide, spin_dash, orb_AW_Outer_East_Slider_Hole",
+					"ankorWat_gardenEntrance_start, earthquaker, orb_AW_Entrance_Stairs",
+					"ankorWat_gardenEntrance_start, powerful_friar, orb_AW_Entrance_Stairs",
+					"ankorWat_gardenEntrance_start, earthquaker, psycho_slide, spin_dash, orb_AW_Outer_East_Slider_Hole",
+					"ankorWat_gardenEntrance_start, powerful_friar, psycho_slide, spin_dash, orb_AW_Outer_East_Slider_Hole",
+					"ankorWat_mainHall_start, earthquaker, orb_AW_Entrance_Stairs",
+					"ankorWat_mainHall_start, powerful_friar, orb_AW_Entrance_Stairs",
+					"ankorWat_mainHall_start, earthquaker, psycho_slide, spin_dash, orb_AW_Outer_East_Slider_Hole",
+					"ankorWat_mainHall_start, powerful_friar, psycho_slide, spin_dash, orb_AW_Outer_East_Slider_Hole"
 				],
 				"item_count": 1
 			},
@@ -308,72 +308,72 @@
 				"name": "Inner Garden",
 				"clear_as_group": false,
 				"access_rules": [
-					"@logic_dungeons/ankor - out, earthquaker, orb_AW_1",
-					"@logic_dungeons/ankor - out, powerful_friar, orb_AW_1",
-					"@logic_dungeons/ankor - out, earthquaker, psycho_slide, spin_dash, orb_AW_2",
-					"@logic_dungeons/ankor - out, powerful_friar, psycho_slide, spin_dash, orb_AW_2",
-					"ankorWat_gardenEntrance_start, earthquaker, orb_AW_1",
-					"ankorWat_gardenEntrance_start, powerful_friar, orb_AW_1",
-					"ankorWat_gardenEntrance_start, earthquaker, psycho_slide, spin_dash, orb_AW_2",
-					"ankorWat_gardenEntrance_start, powerful_friar, psycho_slide, spin_dash, orb_AW_2",
-					"ankorWat_mainHall_start, earthquaker, orb_AW_1",
-					"ankorWat_mainHall_start, powerful_friar, orb_AW_1",
-					"ankorWat_mainHall_start, earthquaker, psycho_slide, spin_dash, orb_AW_2",
-					"ankorWat_mainHall_start, powerful_friar, psycho_slide, spin_dash, orb_AW_2"
+					"@logic_dungeons/ankor - out, earthquaker, orb_AW_Entrance_Stairs",
+					"@logic_dungeons/ankor - out, powerful_friar, orb_AW_Entrance_Stairs",
+					"@logic_dungeons/ankor - out, earthquaker, psycho_slide, spin_dash, orb_AW_Outer_East_Slider_Hole",
+					"@logic_dungeons/ankor - out, powerful_friar, psycho_slide, spin_dash, orb_AW_Outer_East_Slider_Hole",
+					"ankorWat_gardenEntrance_start, earthquaker, orb_AW_Entrance_Stairs",
+					"ankorWat_gardenEntrance_start, powerful_friar, orb_AW_Entrance_Stairs",
+					"ankorWat_gardenEntrance_start, earthquaker, psycho_slide, spin_dash, orb_AW_Outer_East_Slider_Hole",
+					"ankorWat_gardenEntrance_start, powerful_friar, psycho_slide, spin_dash, orb_AW_Outer_East_Slider_Hole",
+					"ankorWat_mainHall_start, earthquaker, orb_AW_Entrance_Stairs",
+					"ankorWat_mainHall_start, powerful_friar, orb_AW_Entrance_Stairs",
+					"ankorWat_mainHall_start, earthquaker, psycho_slide, spin_dash, orb_AW_Outer_East_Slider_Hole",
+					"ankorWat_mainHall_start, powerful_friar, psycho_slide, spin_dash, orb_AW_Outer_East_Slider_Hole"
 				],
 				"item_count": 1
 			},
 			{
 				"name": "Dropdown chest",
 				"access_rules": [
-					"@logic_dungeons/ankor - out, black_glasses, earthquaker, psycho_slide, orb_AW_1",
-					"@logic_dungeons/ankor - out, black_glasses, powerful_friar, psycho_slide, orb_AW_1",
-					"@logic_dungeons/ankor - out, black_glasses, earthquaker, psycho_slide, spin_dash, orb_AW_2",
-					"@logic_dungeons/ankor - out, black_glasses, powerful_friar, psycho_slide, spin_dash, orb_AW_2",
-					"ankorWat_gardenEntrance_start, black_glasses, earthquaker, psycho_slide, orb_AW_1",
-					"ankorWat_gardenEntrance_start, black_glasses, powerful_friar, psycho_slide, orb_AW_1",
-					"ankorWat_gardenEntrance_start, black_glasses, earthquaker, psycho_slide, spin_dash, orb_AW_2",
-					"ankorWat_gardenEntrance_start, black_glasses, powerful_friar, psycho_slide, spin_dash, orb_AW_2",
-					"ankorWat_mainHall_start, black_glasses, earthquaker, psycho_slide, orb_AW_1",
-					"ankorWat_mainHall_start, black_glasses, powerful_friar, psycho_slide, orb_AW_1",
-					"ankorWat_mainHall_start, black_glasses, earthquaker, psycho_slide, spin_dash, orb_AW_2",
-					"ankorWat_mainHall_start, black_glasses, powerful_friar, psycho_slide, spin_dash, orb_AW_2"
+					"@logic_dungeons/ankor - out, black_glasses, earthquaker, psycho_slide, orb_AW_Entrance_Stairs",
+					"@logic_dungeons/ankor - out, black_glasses, powerful_friar, psycho_slide, orb_AW_Entrance_Stairs",
+					"@logic_dungeons/ankor - out, black_glasses, earthquaker, psycho_slide, spin_dash, orb_AW_Outer_East_Slider_Hole",
+					"@logic_dungeons/ankor - out, black_glasses, powerful_friar, psycho_slide, spin_dash, orb_AW_Outer_East_Slider_Hole",
+					"ankorWat_gardenEntrance_start, black_glasses, earthquaker, psycho_slide, orb_AW_Entrance_Stairs",
+					"ankorWat_gardenEntrance_start, black_glasses, powerful_friar, psycho_slide, orb_AW_Entrance_Stairs",
+					"ankorWat_gardenEntrance_start, black_glasses, earthquaker, psycho_slide, spin_dash, orb_AW_Outer_East_Slider_Hole",
+					"ankorWat_gardenEntrance_start, black_glasses, powerful_friar, psycho_slide, spin_dash, orb_AW_Outer_East_Slider_Hole",
+					"ankorWat_mainHall_start, black_glasses, earthquaker, psycho_slide, orb_AW_Entrance_Stairs",
+					"ankorWat_mainHall_start, black_glasses, powerful_friar, psycho_slide, orb_AW_Entrance_Stairs",
+					"ankorWat_mainHall_start, black_glasses, earthquaker, psycho_slide, spin_dash, orb_AW_Outer_East_Slider_Hole",
+					"ankorWat_mainHall_start, black_glasses, powerful_friar, psycho_slide, spin_dash, orb_AW_Outer_East_Slider_Hole"
 				],
 				"item_count": 1
 			},
 			{
 				"name": "Frenzies chest",
 				"access_rules": [
-					"@logic_dungeons/ankor - out, black_glasses, earthquaker, psycho_slide, orb_AW_1",
-					"@logic_dungeons/ankor - out, black_glasses, powerful_friar, psycho_slide, orb_AW_1",
-					"@logic_dungeons/ankor - out, black_glasses, earthquaker, psycho_slide, spin_dash, orb_AW_2",
-					"@logic_dungeons/ankor - out, black_glasses, powerful_friar, psycho_slide, spin_dash, orb_AW_2",
-					"ankorWat_gardenEntrance_start, black_glasses, earthquaker, psycho_slide, orb_AW_1",
-					"ankorWat_gardenEntrance_start, black_glasses, powerful_friar, psycho_slide, orb_AW_1",
-					"ankorWat_gardenEntrance_start, black_glasses, earthquaker, psycho_slide, spin_dash, orb_AW_2",
-					"ankorWat_gardenEntrance_start, black_glasses, powerful_friar, psycho_slide, spin_dash, orb_AW_2",
-					"ankorWat_mainHall_start, black_glasses, earthquaker, psycho_slide, orb_AW_1",
-					"ankorWat_mainHall_start, black_glasses, powerful_friar, psycho_slide, orb_AW_1",
-					"ankorWat_mainHall_start, black_glasses, earthquaker, psycho_slide, spin_dash, orb_AW_2",
-					"ankorWat_mainHall_start, black_glasses, powerful_friar, psycho_slide, spin_dash, orb_AW_2"
+					"@logic_dungeons/ankor - out, black_glasses, earthquaker, psycho_slide, orb_AW_Entrance_Stairs",
+					"@logic_dungeons/ankor - out, black_glasses, powerful_friar, psycho_slide, orb_AW_Entrance_Stairs",
+					"@logic_dungeons/ankor - out, black_glasses, earthquaker, psycho_slide, spin_dash, orb_AW_Outer_East_Slider_Hole",
+					"@logic_dungeons/ankor - out, black_glasses, powerful_friar, psycho_slide, spin_dash, orb_AW_Outer_East_Slider_Hole",
+					"ankorWat_gardenEntrance_start, black_glasses, earthquaker, psycho_slide, orb_AW_Entrance_Stairs",
+					"ankorWat_gardenEntrance_start, black_glasses, powerful_friar, psycho_slide, orb_AW_Entrance_Stairs",
+					"ankorWat_gardenEntrance_start, black_glasses, earthquaker, psycho_slide, spin_dash, orb_AW_Outer_East_Slider_Hole",
+					"ankorWat_gardenEntrance_start, black_glasses, powerful_friar, psycho_slide, spin_dash, orb_AW_Outer_East_Slider_Hole",
+					"ankorWat_mainHall_start, black_glasses, earthquaker, psycho_slide, orb_AW_Entrance_Stairs",
+					"ankorWat_mainHall_start, black_glasses, powerful_friar, psycho_slide, orb_AW_Entrance_Stairs",
+					"ankorWat_mainHall_start, black_glasses, earthquaker, psycho_slide, spin_dash, orb_AW_Outer_East_Slider_Hole",
+					"ankorWat_mainHall_start, black_glasses, powerful_friar, psycho_slide, spin_dash, orb_AW_Outer_East_Slider_Hole"
 				],
 				"item_count": 1
 			},
 			{
 				"name": "Spirit",
 				"access_rules": [
-					"@logic_dungeons/ankor - out, black_glasses, earthquaker, psycho_slide, orb_AW_1",
-					"@logic_dungeons/ankor - out, black_glasses, powerful_friar, psycho_slide, orb_AW_1",
-					"@logic_dungeons/ankor - out, black_glasses, earthquaker, psycho_slide, spin_dash, orb_AW_2",
-					"@logic_dungeons/ankor - out, black_glasses, powerful_friar, psycho_slide, spin_dash, orb_AW_2",
-					"ankorWat_gardenEntrance_start, black_glasses, earthquaker, psycho_slide, orb_AW_1",
-					"ankorWat_gardenEntrance_start, black_glasses, powerful_friar, psycho_slide, orb_AW_1",
-					"ankorWat_gardenEntrance_start, black_glasses, earthquaker, psycho_slide, spin_dash, orb_AW_2",
-					"ankorWat_gardenEntrance_start, black_glasses, powerful_friar, psycho_slide, spin_dash, orb_AW_2",
-					"ankorWat_mainHall_start, black_glasses, earthquaker, psycho_slide, orb_AW_1",
-					"ankorWat_mainHall_start, black_glasses, powerful_friar, psycho_slide, orb_AW_1",
-					"ankorWat_mainHall_start, black_glasses, earthquaker, psycho_slide, spin_dash, orb_AW_2",
-					"ankorWat_mainHall_start, black_glasses, powerful_friar, psycho_slide, spin_dash, orb_AW_2"
+					"@logic_dungeons/ankor - out, black_glasses, earthquaker, psycho_slide, orb_AW_Entrance_Stairs",
+					"@logic_dungeons/ankor - out, black_glasses, powerful_friar, psycho_slide, orb_AW_Entrance_Stairs",
+					"@logic_dungeons/ankor - out, black_glasses, earthquaker, psycho_slide, spin_dash, orb_AW_Outer_East_Slider_Hole",
+					"@logic_dungeons/ankor - out, black_glasses, powerful_friar, psycho_slide, spin_dash, orb_AW_Outer_East_Slider_Hole",
+					"ankorWat_gardenEntrance_start, black_glasses, earthquaker, psycho_slide, orb_AW_Entrance_Stairs",
+					"ankorWat_gardenEntrance_start, black_glasses, powerful_friar, psycho_slide, orb_AW_Entrance_Stairs",
+					"ankorWat_gardenEntrance_start, black_glasses, earthquaker, psycho_slide, spin_dash, orb_AW_Outer_East_Slider_Hole",
+					"ankorWat_gardenEntrance_start, black_glasses, powerful_friar, psycho_slide, spin_dash, orb_AW_Outer_East_Slider_Hole",
+					"ankorWat_mainHall_start, black_glasses, earthquaker, psycho_slide, orb_AW_Entrance_Stairs",
+					"ankorWat_mainHall_start, black_glasses, powerful_friar, psycho_slide, orb_AW_Entrance_Stairs",
+					"ankorWat_mainHall_start, black_glasses, earthquaker, psycho_slide, spin_dash, orb_AW_Outer_East_Slider_Hole",
+					"ankorWat_mainHall_start, black_glasses, powerful_friar, psycho_slide, spin_dash, orb_AW_Outer_East_Slider_Hole"
 				],
 				"item_count": 1
 			}
@@ -396,42 +396,42 @@
 			{
 				"name": "Garden - Entrance",
 				"access_rules": [
-					"@logic_dungeons/ankor - out, orb_AW_1",
-					"@logic_dungeons/ankor - out, psycho_slide, spin_dash, orb_AW_2",
-					"ankorWat_gardenEntrance_start, orb_AW_1",
-					"ankorWat_gardenEntrance_start, psycho_slide, spin_dash, orb_AW_2",
-					"ankorWat_mainHall_start, orb_AW_1",
-					"ankorWat_mainHall_start, psycho_slide, spin_dash, orb_AW_2"
+					"@logic_dungeons/ankor - out, orb_AW_Entrance_Stairs",
+					"@logic_dungeons/ankor - out, psycho_slide, spin_dash, orb_AW_Outer_East_Slider_Hole",
+					"ankorWat_gardenEntrance_start, orb_AW_Entrance_Stairs",
+					"ankorWat_gardenEntrance_start, psycho_slide, spin_dash, orb_AW_Outer_East_Slider_Hole",
+					"ankorWat_mainHall_start, orb_AW_Entrance_Stairs",
+					"ankorWat_mainHall_start, psycho_slide, spin_dash, orb_AW_Outer_East_Slider_Hole"
 				],
 				"item_count": 1
 			},
 			{
 				"name": "Earthquaker Dark Space",
 				"access_rules": [
-					"@logic_dungeons/ankor - out, orb_AW_1, orb_AW_3",
-					"@logic_dungeons/ankor - out, psycho_slide, spin_dash, orb_AW_2, orb_AW_3",
-					"ankorWat_gardenEntrance_start, orb_AW_1, orb_AW_3",
-					"ankorWat_gardenEntrance_start, psycho_slide, spin_dash, orb_AW_2, orb_AW_3",
-					"ankorWat_mainHall_start, orb_AW_1, orb_AW_3",
-					"ankorWat_mainHall_start, psycho_slide, spin_dash, orb_AW_2, orb_AW_3"
+					"@logic_dungeons/ankor - out, orb_AW_Entrance_Stairs, orb_AW_Dark_Space_Corridor",
+					"@logic_dungeons/ankor - out, psycho_slide, spin_dash, orb_AW_Outer_East_Slider_Hole, orb_AW_Dark_Space_Corridor",
+					"ankorWat_gardenEntrance_start, orb_AW_Entrance_Stairs, orb_AW_Dark_Space_Corridor",
+					"ankorWat_gardenEntrance_start, psycho_slide, spin_dash, orb_AW_Outer_East_Slider_Hole, orb_AW_Dark_Space_Corridor",
+					"ankorWat_mainHall_start, orb_AW_Entrance_Stairs, orb_AW_Dark_Space_Corridor",
+					"ankorWat_mainHall_start, psycho_slide, spin_dash, orb_AW_Outer_East_Slider_Hole, orb_AW_Dark_Space_Corridor"
 				],
 				"item_count": 1
 			},
 			{
 				"name": "Main Hall",
 				"access_rules": [
-					"@logic_dungeons/ankor - out, black_glasses, earthquaker, orb_AW_1",
-					"@logic_dungeons/ankor - out, black_glasses, powerful_friar, orb_AW_1",
-					"@logic_dungeons/ankor - out, black_glasses, earthquaker, psycho_slide, spin_dash, orb_AW_2",
-					"@logic_dungeons/ankor - out, black_glasses, powerful_friar, psycho_slide, spin_dash, orb_AW_2",
-					"ankorWat_gardenEntrance_start, black_glasses, earthquaker, orb_AW_1",
-					"ankorWat_gardenEntrance_start, black_glasses, powerful_friar, orb_AW_1",
-					"ankorWat_gardenEntrance_start, black_glasses, earthquaker, psycho_slide, spin_dash, orb_AW_2",
-					"ankorWat_gardenEntrance_start, black_glasses, powerful_friar, psycho_slide, spin_dash, orb_AW_2",
-					"ankorWat_mainHall_start, black_glasses, earthquaker, orb_AW_1",
-					"ankorWat_mainHall_start, black_glasses, powerful_friar, orb_AW_1",
-					"ankorWat_mainHall_start, black_glasses, earthquaker, psycho_slide, spin_dash, orb_AW_2",
-					"ankorWat_mainHall_start, black_glasses, powerful_friar, psycho_slide, spin_dash, orb_AW_2"
+					"@logic_dungeons/ankor - out, black_glasses, earthquaker, orb_AW_Entrance_Stairs",
+					"@logic_dungeons/ankor - out, black_glasses, powerful_friar, orb_AW_Entrance_Stairs",
+					"@logic_dungeons/ankor - out, black_glasses, earthquaker, psycho_slide, spin_dash, orb_AW_Outer_East_Slider_Hole",
+					"@logic_dungeons/ankor - out, black_glasses, powerful_friar, psycho_slide, spin_dash, orb_AW_Outer_East_Slider_Hole",
+					"ankorWat_gardenEntrance_start, black_glasses, earthquaker, orb_AW_Entrance_Stairs",
+					"ankorWat_gardenEntrance_start, black_glasses, powerful_friar, orb_AW_Entrance_Stairs",
+					"ankorWat_gardenEntrance_start, black_glasses, earthquaker, psycho_slide, spin_dash, orb_AW_Outer_East_Slider_Hole",
+					"ankorWat_gardenEntrance_start, black_glasses, powerful_friar, psycho_slide, spin_dash, orb_AW_Outer_East_Slider_Hole",
+					"ankorWat_mainHall_start, black_glasses, earthquaker, orb_AW_Entrance_Stairs",
+					"ankorWat_mainHall_start, black_glasses, powerful_friar, orb_AW_Entrance_Stairs",
+					"ankorWat_mainHall_start, black_glasses, earthquaker, psycho_slide, spin_dash, orb_AW_Outer_East_Slider_Hole",
+					"ankorWat_mainHall_start, black_glasses, powerful_friar, psycho_slide, spin_dash, orb_AW_Outer_East_Slider_Hole"
 				],
 				"item_count": 1
 			}
@@ -477,18 +477,18 @@
 			{
 				"name": "Spirit",
 				"access_rules": [
-					"@logic_dungeons/ankor - out, black_glasses, earthquaker, psycho_slide, orb_AW_1",
-					"@logic_dungeons/ankor - out, black_glasses, powerful_friar, psycho_slide, orb_AW_1",
-					"@logic_dungeons/ankor - out, black_glasses, earthquaker, psycho_slide, spin_dash, orb_AW_2",
-					"@logic_dungeons/ankor - out, black_glasses, powerful_friar, psycho_slide, spin_dash, orb_AW_2",
-					"ankorWat_gardenEntrance_start, black_glasses, earthquaker, psycho_slide, orb_AW_1",
-					"ankorWat_gardenEntrance_start, black_glasses, powerful_friar, psycho_slide, orb_AW_1",
-					"ankorWat_gardenEntrance_start, black_glasses, earthquaker, psycho_slide, spin_dash, orb_AW_2",
-					"ankorWat_gardenEntrance_start, black_glasses, powerful_friar, psycho_slide, spin_dash, orb_AW_2",
-					"ankorWat_mainHall_start, black_glasses, earthquaker, psycho_slide, orb_AW_1",
-					"ankorWat_mainHall_start, black_glasses, powerful_friar, psycho_slide, orb_AW_1",
-					"ankorWat_mainHall_start, black_glasses, earthquaker, psycho_slide, spin_dash, orb_AW_2",
-					"ankorWat_mainHall_start, black_glasses, powerful_friar, psycho_slide, spin_dash, orb_AW_2"
+					"@logic_dungeons/ankor - out, black_glasses, earthquaker, psycho_slide, orb_AW_Entrance_Stairs",
+					"@logic_dungeons/ankor - out, black_glasses, powerful_friar, psycho_slide, orb_AW_Entrance_Stairs",
+					"@logic_dungeons/ankor - out, black_glasses, earthquaker, psycho_slide, spin_dash, orb_AW_Outer_East_Slider_Hole",
+					"@logic_dungeons/ankor - out, black_glasses, powerful_friar, psycho_slide, spin_dash, orb_AW_Outer_East_Slider_Hole",
+					"ankorWat_gardenEntrance_start, black_glasses, earthquaker, psycho_slide, orb_AW_Entrance_Stairs",
+					"ankorWat_gardenEntrance_start, black_glasses, powerful_friar, psycho_slide, orb_AW_Entrance_Stairs",
+					"ankorWat_gardenEntrance_start, black_glasses, earthquaker, psycho_slide, spin_dash, orb_AW_Outer_East_Slider_Hole",
+					"ankorWat_gardenEntrance_start, black_glasses, powerful_friar, psycho_slide, spin_dash, orb_AW_Outer_East_Slider_Hole",
+					"ankorWat_mainHall_start, black_glasses, earthquaker, psycho_slide, orb_AW_Entrance_Stairs",
+					"ankorWat_mainHall_start, black_glasses, powerful_friar, psycho_slide, orb_AW_Entrance_Stairs",
+					"ankorWat_mainHall_start, black_glasses, earthquaker, psycho_slide, spin_dash, orb_AW_Outer_East_Slider_Hole",
+					"ankorWat_mainHall_start, black_glasses, powerful_friar, psycho_slide, spin_dash, orb_AW_Outer_East_Slider_Hole"
 				],
 				"item_count": 1
 			}

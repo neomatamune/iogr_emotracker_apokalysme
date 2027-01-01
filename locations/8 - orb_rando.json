@@ -28,28 +28,28 @@
 			{
 				"name": "Bat for West Door",
 				"access_rules": [
-					"orb_UT_First_Worm_Door, orb_UT_3"
+					"orb_UT_First_Worm_Door, orb_UT_Second_Worm_Door"
 				],
 				"item_count": 1
 			},
 			{
 				"name": "Worm for Appearing Dark Space",
 				"access_rules": [
-					"@logic_switches/lily, orb_UT_First_Worm_Door, orb_UT_3, orb_UT_4"
+					"@logic_switches/lily, orb_UT_First_Worm_Door, orb_UT_Second_Worm_Door, orb_UT_West_Room_Bat_Door"
 				],
 				"item_count": 1
 			},
 			{
 				"name": "Red Skeleton 1",
 				"access_rules": [
-					"@logic_switches/lily, orb_UT_First_Worm_Door, orb_UT_3, orb_UT_4, orb_UT_5"
+					"@logic_switches/lily, orb_UT_First_Worm_Door, orb_UT_Second_Worm_Door, orb_UT_West_Room_Bat_Door, orb_UT_Hidden_Dark_Space"
 				],
 				"item_count": 1
 			},
 			{
 				"name": "Red Skeleton 2",
 				"access_rules": [
-					"@logic_switches/lily, orb_UT_First_Worm_Door, orb_UT_3, orb_UT_4, orb_UT_5, orb_UT_6"
+					"@logic_switches/lily, orb_UT_First_Worm_Door, orb_UT_Second_Worm_Door, orb_UT_West_Room_Bat_Door, orb_UT_Hidden_Dark_Space, orb_UT_Red_Skeleton_Barrier_1"
 				],
 				"item_count": 1
 			}
@@ -75,23 +75,23 @@
 				"name": "4-Way for West Ladder",
 				"access_rules": [
 					"$oneWillAbility, diamond_block",
-					"$oneWillAbility, orb_IR_3",
-					"diamond_block, orb_IR_1",
-					"diamond_block, orb_IR_2",
-					"orb_IR_1, orb_IR_3",
-					"orb_IR_2, orb_IR_3"
+					"$oneWillAbility, orb_IR_Entrance_Ladder",
+					"diamond_block, orb_IR_West_Ladder",
+					"diamond_block, orb_IR_Final_Ladder",
+					"orb_IR_West_Ladder, orb_IR_Entrance_Ladder",
+					"orb_IR_Final_Ladder, orb_IR_Entrance_Ladder"
 				],
 				"item_count": 1
 			},
 			{
 				"name": "4-Way for SE Ladder",
 				"access_rules": [
-					"diamond_block, orb_IR_2",
-					"orb_IR_2, orb_IR_3",
-					"$oneWillAbility, diamond_block, orb_IR_4, orb_IR_5",
-					"$oneWillAbility, orb_IR_3, orb_IR_4, orb_IR_5",
-					"diamond_block, orb_IR_1, orb_IR_4, orb_IR_5",
-					"orb_IR_1, orb_IR_3, orb_IR_4, orb_IR_5"
+					"diamond_block, orb_IR_Final_Ladder",
+					"orb_IR_Final_Ladder, orb_IR_Entrance_Ladder",
+					"$oneWillAbility, diamond_block, orb_IR_Water_Room_Ramp, orb_IR_East-West_Freedan_Ramp",
+					"$oneWillAbility, orb_IR_Entrance_Ladder, orb_IR_Water_Room_Ramp, orb_IR_East-West_Freedan_Ramp",
+					"diamond_block, orb_IR_West_Ladder, orb_IR_Water_Room_Ramp, orb_IR_East-West_Freedan_Ramp",
+					"orb_IR_West_Ladder, orb_IR_Entrance_Ladder, orb_IR_Water_Room_Ramp, orb_IR_East-West_Freedan_Ramp"
 				],
 				"item_count": 1
 			},
@@ -99,19 +99,19 @@
 				"name": "4-Way for NE Ladder",
 				"access_rules": [
 					"diamond_block",
-					"orb_IR_3"
+					"orb_IR_Entrance_Ladder"
 				],
 				"item_count": 1
 			},
 			{
 				"name": "Whirligig for N/S Ramp",
 				"access_rules": [
-					"diamond_block, orb_IR_2",
-					"orb_IR_2, orb_IR_3",
-					"$oneWillAbility, diamond_block, orb_IR_5",
-					"$oneWillAbility, orb_IR_3, orb_IR_5",
-					"diamond_block, orb_IR_1, orb_IR_5",
-					"orb_IR_1, orb_IR_3, orb_IR_5"
+					"diamond_block, orb_IR_Final_Ladder",
+					"orb_IR_Final_Ladder, orb_IR_Entrance_Ladder",
+					"$oneWillAbility, diamond_block, orb_IR_East-West_Freedan_Ramp",
+					"$oneWillAbility, orb_IR_Entrance_Ladder, orb_IR_East-West_Freedan_Ramp",
+					"diamond_block, orb_IR_West_Ladder, orb_IR_East-West_Freedan_Ramp",
+					"orb_IR_West_Ladder, orb_IR_Entrance_Ladder, orb_IR_East-West_Freedan_Ramp"
 				],
 				"item_count": 1
 			},
@@ -119,11 +119,11 @@
 				"name": "Whirligig for E/W Ramp",
 				"access_rules": [
 					"$oneWillAbility, diamond_block",
-					"$oneWillAbility, orb_IR_3",
-					"diamond_block, orb_IR_1",
-					"diamond_block, orb_IR_2",
-					"orb_IR_1, orb_IR_3",
-					"orb_IR_2, orb_IR_3"
+					"$oneWillAbility, orb_IR_Entrance_Ladder",
+					"diamond_block, orb_IR_West_Ladder",
+					"diamond_block, orb_IR_Final_Ladder",
+					"orb_IR_West_Ladder, orb_IR_Entrance_Ladder",
+					"orb_IR_Final_Ladder, orb_IR_Entrance_Ladder"
 				],
 				"item_count": 1
 			},
@@ -135,11 +135,11 @@
 				"name": "4-Way Before Singing Statue",
 				"access_rules": [
 					"$oneWillAbility, diamond_block",
-					"$oneWillAbility, orb_IR_3",
-					"diamond_block, orb_IR_1",
-					"diamond_block, orb_IR_2",
-					"orb_IR_1, orb_IR_3",
-					"orb_IR_2, orb_IR_3"
+					"$oneWillAbility, orb_IR_Entrance_Ladder",
+					"diamond_block, orb_IR_West_Ladder",
+					"diamond_block, orb_IR_Final_Ladder",
+					"orb_IR_West_Ladder, orb_IR_Entrance_Ladder",
+					"orb_IR_Final_Ladder, orb_IR_Entrance_Ladder"
 				],
 				"item_count": 1
 			}
@@ -169,7 +169,7 @@
 			{
 				"name": "Lizard for Tunnel Middle Fence",
 				"access_rules": [
-					"orb_DM_2"
+					"orb_DM_Tunnel_South_Fence"
 				],
 				"item_count": 1
 			},
@@ -180,7 +180,7 @@
 			{
 				"name": "Eye for Tunnel North Fence",
 				"access_rules": [
-					"orb_DM_1, orb_DM_2"
+					"orb_DM_Tunnel_Middle_Fence, orb_DM_Tunnel_South_Fence"
 				],
 				"item_count": 1
 			},
@@ -195,10 +195,10 @@
 			{
 				"name": "Worm for Friar Ramp Fence",
 				"access_rules": [
-					"orb_DM_6",
+					"orb_DM_Ramp_Room_Worm_Fence",
 					"spin_dash",
-					"dark_friar, orb_DM_5",
-					"dark_friar, orb_DM_1, orb_DM_2, orb_DM_3"
+					"dark_friar, orb_DM_Hidden_Dark_Space",
+					"dark_friar, orb_DM_Tunnel_Middle_Fence, orb_DM_Tunnel_South_Fence, orb_DM_Tunnel_North_Fence"
 				],
 				"item_count": 1
 			}
@@ -235,7 +235,7 @@
 			{
 				"name": "(SE) Bottom Robot for Chest",
 				"access_rules": [
-					"orb_SG_1"
+					"orb_SG_SE_Topside_Friar_Barrier"
 				],
 				"item_count": 1
 			},
@@ -246,15 +246,15 @@
 			{
 				"name": "(SW) Top Robot for Robot Ramp",
 				"access_rules": [
-					"orb_SG_3"
+					"orb_SG_SW_Topside_Cyber_Barrier"
 				],
 				"item_count": 1
 			},
 			{
 				"name": "(SW) Top Worm for West Gate",
 				"access_rules": [
-					"orb_SG_3",
-					"orb_SG_5",
+					"orb_SG_SW_Topside_Cyber_Barrier",
+					"orb_SG_SW_Topside_Worm_Barrier",
 					"spin_dash"
 				],
 				"item_count": 1
@@ -263,8 +263,8 @@
 				"name": "(SW) Bot Robot for Fire Cages",
 				"access_rules": [
 					"spin_dash",
-					"$oneWillAbility, orb_SG_3",
-					"$oneWillAbility, orb_SG_5"
+					"$oneWillAbility, orb_SG_SW_Topside_Cyber_Barrier",
+					"$oneWillAbility, orb_SG_SW_Topside_Worm_Barrier"
 				],
 				"item_count": 1
 			}
@@ -297,36 +297,36 @@
 			{
 				"name": "NE Droplet for Rock 1",
 				"access_rules": [
-					"orb_MU_1"
+					"orb_MU_Entrance_Room_Barrier"
 				],
 				"item_count": 1
 			},
 			{
 				"name": "NE Droplet for Rock 2",
 				"access_rules": [
-					"orb_MU_1, orb_MU_2"
+					"orb_MU_Entrance_Room_Barrier, orb_MU_Northeast_Room_Rock_1"
 				],
 				"item_count": 1
 			},
 			{
 				"name": "West Slime for Slime Cages",
 				"access_rules": [
-					"dark_friar, hope_statue, orb_MU_1, orb_MU_2, orb_MU_3",
-					"hope_statue, psycho_slide, orb_MU_1, orb_MU_2, orb_MU_3"
+					"dark_friar, hope_statue, orb_MU_Entrance_Room_Barrier, orb_MU_Northeast_Room_Rock_1, orb_MU_Northeast_Room_Rock_2",
+					"hope_statue, psycho_slide, orb_MU_Entrance_Room_Barrier, orb_MU_Northeast_Room_Rock_1, orb_MU_Northeast_Room_Rock_2"
 				],
 				"item_count": 1
 			},
 			{
 				"name": "SE Golem for East-facing Head",
 				"access_rules": [
-					"hope_statue, psycho_slide, orb_MU_1, orb_MU_2, orb_MU_3"
+					"hope_statue, psycho_slide, orb_MU_Entrance_Room_Barrier, orb_MU_Northeast_Room_Rock_1, orb_MU_Northeast_Room_Rock_2"
 				],
 				"item_count": 1
 			},
 			{
 				"name": "SE Golem for South-facing Head",
 				"access_rules": [
-					"hope_statue, psycho_slide, orb_MU_1, orb_MU_2, orb_MU_3"
+					"hope_statue, psycho_slide, orb_MU_Entrance_Room_Barrier, orb_MU_Northeast_Room_Rock_1, orb_MU_Northeast_Room_Rock_2"
 				],
 				"item_count": 1
 			}
@@ -404,8 +404,8 @@
 			{
 				"name": "Scarab for Outer South Stair",
 				"access_rules": [
-					"orb_AW_1",
-					"psycho_slide, spin_dash, orb_AW_2"
+					"orb_AW_Entrance_Stairs",
+					"psycho_slide, spin_dash, orb_AW_Outer_East_Slider_Hole"
 				],
 				"item_count": 1
 			},
@@ -419,10 +419,10 @@
 			{
 				"name": "Skull for Inner East DS Hall",
 				"access_rules": [
-					"aura, orb_AW_1",
-					"dark_friar, orb_AW_1",
-					"aura, psycho_slide, spin_dash, orb_AW_2",
-					"dark_friar, psycho_slide, spin_dash, orb_AW_2"
+					"aura, orb_AW_Entrance_Stairs",
+					"dark_friar, orb_AW_Entrance_Stairs",
+					"aura, psycho_slide, spin_dash, orb_AW_Outer_East_Slider_Hole",
+					"dark_friar, psycho_slide, spin_dash, orb_AW_Outer_East_Slider_Hole"
 				],
 				"item_count": 1
 			}
@@ -476,7 +476,7 @@
 			{
 				"name": "Enemy for West Gate",
 				"access_rules": [
-					"orb_JM_1"
+					"orb_JM_First_Barrier"
 				],
 				"item_count": 1
 			}

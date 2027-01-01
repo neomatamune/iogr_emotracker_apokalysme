@@ -76,14 +76,14 @@
             {
                 "name": "Mansion",
                 "access_rules": [
-                    "orb_JM_1, orb_JM_2"
+                    "orb_JM_First_Barrier, orb_JM_Second_Barrier"
                 ],
                 "item_count": 1
             },
 			{
 				"name": "Solid Arm",
 				"access_rules": [
-					"psycho_slide, orb_JM_1, orb_JM_2"
+					"psycho_slide, orb_JM_First_Barrier, orb_JM_Second_Barrier"
 				]
 			}
         ],

@@ -124,21 +124,21 @@
 			{
 				"name": "First empty chest",
 				"access_rules": [
-					"orb_MU_1"
+					"orb_MU_Entrance_Room_Barrier"
 				],
 				"item_count": 1
 			},
 			{
 				"name": "Second empty chest",
 				"access_rules": [
-					"orb_MU_1, orb_MU_2, orb_MU_3"
+					"orb_MU_Entrance_Room_Barrier, orb_MU_Northeast_Room_Rock_1, orb_MU_Northeast_Room_Rock_2"
 				],
 				"item_count": 1
 			},
 			{
 				"name": "Statue of Hope 1",
 				"access_rules": [
-					"orb_MU_1, orb_MU_2, orb_MU_3"
+					"orb_MU_Entrance_Room_Barrier, orb_MU_Northeast_Room_Rock_1, orb_MU_Northeast_Room_Rock_2"
 				],
 				"item_count": 1
 			},
@@ -146,38 +146,38 @@
 				"name": "Statue of Hope 2",
 				"clear_as_group": false,
 				"access_rules": [
-					"hope_statue, psycho_slide, orb_MU_1, orb_MU_2, orb_MU_3"
+					"hope_statue, psycho_slide, orb_MU_Entrance_Room_Barrier, orb_MU_Northeast_Room_Rock_1, orb_MU_Northeast_Room_Rock_2"
 				],
 				"item_count": 1
 			},
 			{
 				"name": "Entrance chest",
 				"access_rules": [
-					"hope_statue:2, orb_MU_1, orb_MU_2, orb_MU_3"
+					"hope_statue:2, orb_MU_Entrance_Room_Barrier, orb_MU_Northeast_Room_Rock_1, orb_MU_Northeast_Room_Rock_2"
 				],
 				"item_count": 1
 			},
 			{
 				"name": "Cyclops chest",
 				"access_rules": [
-					"dark_friar, hope_statue:2, orb_MU_1, orb_MU_2, orb_MU_3",
-					"hope_statue:2, psycho_slide, orb_MU_1, orb_MU_2, orb_MU_3"
+					"dark_friar, hope_statue:2, orb_MU_Entrance_Room_Barrier, orb_MU_Northeast_Room_Rock_1, orb_MU_Northeast_Room_Rock_2",
+					"hope_statue:2, psycho_slide, orb_MU_Entrance_Room_Barrier, orb_MU_Northeast_Room_Rock_1, orb_MU_Northeast_Room_Rock_2"
 				],
 				"item_count": 1
 			},
 			{
 				"name": "Slipper chest",
 				"access_rules": [
-					"dark_friar, hope_statue:2, orb_MU_1, orb_MU_2, orb_MU_3",
-					"hope_statue:2, psycho_slide, orb_MU_1, orb_MU_2, orb_MU_3"
+					"dark_friar, hope_statue:2, orb_MU_Entrance_Room_Barrier, orb_MU_Northeast_Room_Rock_1, orb_MU_Northeast_Room_Rock_2",
+					"hope_statue:2, psycho_slide, orb_MU_Entrance_Room_Barrier, orb_MU_Northeast_Room_Rock_1, orb_MU_Northeast_Room_Rock_2"
 				],
 				"item_count": 1
 			},
 			{
 				"name": "Vampires",
 				"access_rules": [
-					"dark_friar, hope_statue:2, rama_statue:2, orb_MU_1, orb_MU_2, orb_MU_3",
-					"hope_statue:2, psycho_slide, rama_statue:2, orb_MU_1, orb_MU_2, orb_MU_3"
+					"dark_friar, hope_statue:2, rama_statue:2, orb_MU_Entrance_Room_Barrier, orb_MU_Northeast_Room_Rock_1, orb_MU_Northeast_Room_Rock_2",
+					"hope_statue:2, psycho_slide, rama_statue:2, orb_MU_Entrance_Room_Barrier, orb_MU_Northeast_Room_Rock_1, orb_MU_Northeast_Room_Rock_2"
 				],
 				"hosted_item": "mystic_statue_3"
 			}
@@ -199,7 +199,7 @@
 						"name": "Middle Level",
 						"clear_as_group": false,
 						"access_rules": [
-							"hope_statue, orb_MU_1, orb_MU_2, orb_MU_3"
+							"hope_statue, orb_MU_Entrance_Room_Barrier, orb_MU_Northeast_Room_Rock_1, orb_MU_Northeast_Room_Rock_2"
 						],
 						"item_count": 1
 					},
@@ -207,8 +207,8 @@
 						"name": "Slider",
 						"clear_as_group": false,
 						"access_rules": [
-							"dark_friar, hope_statue, orb_MU_1, orb_MU_2, orb_MU_3",
-							"hope_statue, psycho_slide, orb_MU_1, orb_MU_2, orb_MU_3"
+							"dark_friar, hope_statue, orb_MU_Entrance_Room_Barrier, orb_MU_Northeast_Room_Rock_1, orb_MU_Northeast_Room_Rock_2",
+							"hope_statue, psycho_slide, orb_MU_Entrance_Room_Barrier, orb_MU_Northeast_Room_Rock_1, orb_MU_Northeast_Room_Rock_2"
 						],
 						"item_count": 1
 					}
@@ -454,9 +454,9 @@
 			{
 				"name": "Sand Fanger",
 				"access_rules": [
-					"@logic_dungeons/great wall - out, spin_dash, orb_GW_1",
-					"greatWall_thirdSection_start, spin_dash, orb_GW_1",
-					"greatWall_spinDash_start, spin_dash, orb_GW_1"
+					"@logic_dungeons/great wall - out, spin_dash, orb_GW_Archer_Friar_Barrier",
+					"greatWall_thirdSection_start, spin_dash, orb_GW_Archer_Friar_Barrier",
+					"greatWall_spinDash_start, spin_dash, orb_GW_Archer_Friar_Barrier"
 				],
 				"hosted_item": "mystic_statue_4"
 			}
@@ -501,9 +501,9 @@
 			{
 				"name": "Statues Room",
 				"access_rules": [
-					"@logic_dungeons/great wall - out, orb_GW_1",
-					"greatWall_thirdSection_start, spin_dash, orb_GW_1",
-					"greatWall_spinDash_start, spin_dash, orb_GW_1"
+					"@logic_dungeons/great wall - out, orb_GW_Archer_Friar_Barrier",
+					"greatWall_thirdSection_start, spin_dash, orb_GW_Archer_Friar_Barrier",
+					"greatWall_spinDash_start, spin_dash, orb_GW_Archer_Friar_Barrier"
 				],
 				"item_count": 1
 			}
